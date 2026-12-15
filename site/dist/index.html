@@ -615,8 +615,6 @@ input.qbox { appearance: none; -webkit-appearance: none; width: 16px; height: 16
 .dev3 .sl { fill: var(--slice); stroke: none; stroke-width: 1.75; vector-effect: non-scaling-stroke; }
 .dev3 .sl.f { fill: var(--bg); stroke: var(--c); }
 .dev3 .sl.k { fill: var(--slice-back); }
-/* The thickest point (grips, controllers, battery pack): a dashed outline behind the slab. Its shape is not known, so it is not a solid. */
-.dev3 .sl.g { fill: none; stroke: var(--c); stroke-dasharray: 4 3; opacity: .75; }
 .dev3 .scr { fill: var(--slice-back); }
 .dev3 .sl.f.mod { fill: var(--slice); }
 .legend { display: grid; gap: 6px; align-content: start; }
@@ -639,6 +637,8 @@ input.qbox { appearance: none; -webkit-appearance: none; width: 16px; height: 16
 .lg-w .ic { color: var(--fg-2); }
 .wbar { flex: 1; height: 6px; background: var(--bg-subtle); border-radius: 3px; overflow: hidden; }
 .wbar svg { display: block; overflow: hidden; }
+.lg-x { font-size: 11.5px; color: var(--fg-2); text-align: right; margin-top: -4px; }
+.lg-x .m { font-size: 12px; color: var(--fg); }
 .lg-cap { font-size: 11.5px; color: var(--fg-2); padding: 2px 2px 0; }
 .wbar i { display: block; height: 100%; border-radius: 3px; background: var(--c); }
 .lg-w .m { font-weight: 600; font-size: 12px; text-align: right; white-space: nowrap; }
@@ -2279,7 +2279,7 @@ button.tag:hover { filter: brightness(.95); }
   function cmpHelpHtml() {
     return '<details class="panel help" id="help-cmp"' + (cmpHelpOpen ? " open" : "") + '><summary id="help-cmp-s">How to compare</summary><ol class="steps">' +
       '<li><span class="step-n">1</span><div><b>Queue up to eight devices.</b> Tick a table row, press <span class="demo"><span class="addb sm">' + I.plus + 'Add</span></span> on a card, or type a name in the header search or the "Add a device" slot below.</div></li>' +
-      '<li><span class="step-n">2</span><div><b>Check the sizes.</b> The size panel draws the outlines at true scale, overlaid or side by side, from the front, back, top or side. The 3D tab gives each device a slab of its stated thickness, and a dashed outline behind the slab marks the thickest point where a source gives one; drag to rotate. A device with one thickness figure has no dashed outline, so its grips can be thicker than its slab. Point at a device, its legend entry or its column head to pick it out. Clamshells are drawn open.</div></li>' +
+      '<li><span class="step-n">2</span><div><b>Check the sizes.</b> The size panel draws the outlines at true scale, overlaid or side by side, from the front, back, top or side. The 3D tab gives each device a slab of its stated thickness; drag to rotate. Grips, sticks and a battery pack can be thicker than the slab, and the legend gives the thickest point where a source states one. Point at a device, its legend entry or its column head to pick it out. Clamshells are drawn open.</div></li>' +
       '<li><span class="step-n">3</span><div><b>Pick your device, or none.</b> Press <span class="demo"><span class="tag">Set as my device</span></span> on a column to compare the others against it. Press <span class="demo"><span class="tag ref">My device</span></span> again to turn the deltas off.</div></li>' +
       '<li><span class="step-n">4</span><div><b>Read the grid.</b> "Differences only" hides identical rows, and <span class="demo"><span class="best">Best</span></span> marks the best value in a row. A row with a blank cell gets no Best, because the missing value may be better. Remove a device with the × on its column or in the size legend.</div></li>' +
       "</ol></details>";
@@ -2293,7 +2293,7 @@ button.tag:hover { filter: brightness(.95); }
     const views = is3 ? [["iso", "3/4"], ["front", "Front"], ["top", "Top"], ["side", "Side"]] : [["front", "Front"], ["back", "Back"], ["top", "Top · thickness"], ["side", "Side"]];
     h += '<div class="grp-c"><span class="lbl">View</span><div class="segs sm" role="group" aria-label="View">' + views.map(([k, l]) => seg(is3 ? "preset" : "size-view", k, l, is3 ? presetOn(k) : s.sizeView === k, (is3 ? "pre-" : "view-") + k)).join("") + "</div></div>";
     if (!is3) h += '<div class="grp-c"><span class="lbl">Layout</span><div class="segs sm" role="group" aria-label="Layout">' + seg("size-mode", "overlay", "Overlay", s.sizeMode === "overlay", "mode-overlay") + seg("size-mode", "side", "Side by side", s.sizeMode === "side", "mode-side") + "</div></div>";
-    else h += '<span class="mute sm">Drag to rotate · slab = stated thickness · dashed = thickest point, where a source gives one</span>';
+    else h += '<span class="mute sm">Drag to rotate · slab = stated thickness, see the legend for the thickest point</span>';
     h += "</div>";
     const many = cols.length > 4;
     if (many && !is3 && s.sizeMode === "overlay") h += '<p class="dnote">With ' + cols.length + ' devices the overlay gets crowded. <button type="button" class="btn-t" id="size-side" data-act="size-mode" data-v="side">Show side by side</button></p>';
@@ -2334,6 +2334,8 @@ button.tag:hover { filter: brightness(.95); }
       const isR = cref && d.id === cref.id, dl = !isR && cref ? delta(d._w, cref._w, true) : null, dm = dimsH(d);
       return '<div class="lg s' + (i + 1) + '"><div class="lg-t"><svg viewBox="0 0 20 10" width="20" height="10" aria-hidden="true"><line x1="0" y1="5" x2="20" y2="5" style="stroke:var(--c);stroke-width:2.5;stroke-dasharray:' + DASH[i] + '"/></svg><b>' + esc(d._short) + '</b><span class="m">' + esc(mm(dm.w) + "×" + mm(dm.h) + "×" + mm(dm.d) + " mm") + "</span>" +
         '<button type="button" class="xbtn" id="lrm-' + esc(d.id) + '" data-act="rm" data-id="' + esc(d.id) + '" title="Remove" aria-label="Remove ' + esc(d._name) + ' from the comparison">' + I.x + "</button></div>" +
+        /* The drawings use the stated thickness. Where a source states a larger thickest point, say it here in words. */
+        (thickMax(d) != null && thickMax(d) > (dm.d || 0) ? '<div class="lg-x">Thickest point <span class="m">' + esc(mm(thickMax(d))) + " mm</span></div>" : "") +
         '<div class="lg-w"><div class="wbar" title="Weight, scaled to the heaviest device"><svg width="100%" height="6" aria-hidden="true"><line x1="0" y1="3" x2="' + ((d._w || 0) / maxW * 100).toFixed(1) + '%" y2="3" style="stroke:var(--c);stroke-width:6"/></svg></div><span class="m">' + (d._w != null ? n0(d._w) + " g" + (ext(d) ? " with pack" : "") : "—") + "</span>" + (dl ? dpill(dl) : (isR ? '<span class="tag ref">' + (hasRef ? I.targetOn + "My device" : "Baseline") + "</span>" : cref ? '<span class="dpill">—</span>' : "<span></span>")) + "</div></div>";
     }).join("") + (heavy ? '<p class="lg-cap">Bar length = weight. Full bar = ' + esc(n0(heavy._w)) + "\u00a0g.</p>" : "") + "</div>";
   }
@@ -2422,9 +2424,8 @@ button.tag:hover { filter: brightness(.95); }
         const z = (T / 2 - j * T / (k - 1)).toFixed(1), cls = j === 0 ? "sl f" : j === k - 1 ? "sl k" : "sl";
         s += '<svg viewBox="0 0 ' + r2(sh.w) + " " + r2(sh.h) + '" style="transform:translateZ(' + z + 'px)" aria-hidden="true">' + partsPaths(sh, cls) + (j === 0 ? scrRect(sh.screen, "scr") + hingeSvg(sh) : "") + "</svg>";
       }
-      /* The slab is the stated thickness. Where the data has a larger thickest point, a dashed outline marks that depth. */
-      const tm = thickMax(d), G = !isClam(d) && tm != null && tm > (dimsH(d).d || 0) ? tm * sc : 0;
-      if (G) s += '<svg viewBox="0 0 ' + r2(sh.w) + " " + r2(sh.h) + '" style="transform:translateZ(' + (T / 2 - G).toFixed(1) + 'px)" aria-hidden="true">' + partsPaths(sh, "sl g") + "</svg>";
+      /* The slab is the stated thickness. The data does not say where a thicker part sits (grips, sticks, a battery
+         pack), so the 3D view does not draw it. The legend gives the thickest point in words. */
       return s + "</div>";
     }).join("");
   }
