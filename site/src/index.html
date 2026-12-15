@@ -109,6 +109,11 @@ svg { display: block; }
 .srch-box:focus-within { border-color: var(--accent); background: var(--bg); }
 .srch-box input { all: unset; flex: 1; min-width: 0; height: 100%; font-size: 13px; color: var(--fg); }
 .dd { position: absolute; left: 0; right: 0; top: calc(100% + 4px); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); z-index: 40; padding: 4px; display: grid; grid-template-columns: minmax(0, 1fr); }
+/* The header popups do not move with the page, so on a short screen they scroll inside.
+   The older vh line stays for browsers without dvh. */
+.dd, .qpop { max-height: calc(100vh - var(--hdr-h) - env(safe-area-inset-top, 0px) - 16px); max-height: calc(100dvh - var(--hdr-h) - env(safe-area-inset-top, 0px) - 16px); overflow-y: auto; overscroll-behavior: contain; }
+/* A list in the page stays below the sticky header (z-index 30) when the page scrolls. */
+.mine-q .dd { z-index: 20; }
 /* Search results: .on is the active result (keyboard or pointer); focus stays in the search box. */
 .dd-item { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 5px; width: 100%; min-width: 0; color: var(--fg); cursor: pointer; }
 .dd-item.on { background: var(--bg-selected); }
@@ -1645,7 +1650,15 @@ button.tag:hover { filter: brightness(.95); }
   function setActive(inp, o) {
     const dd = document.getElementById(inp.id + "-dd");
     $$('[role="option"]', dd).forEach((x) => { const on = x === o; x.classList.toggle("on", on); x.setAttribute("aria-selected", String(on)); });
-    if (o) { inp.setAttribute("aria-activedescendant", o.id); ddActive[inp.id] = o.dataset.key; }
+    if (o) {
+      inp.setAttribute("aria-activedescendant", o.id); ddActive[inp.id] = o.dataset.key;
+      /* A long list scrolls inside: keep the active result in view. Only the list scrolls, never the page. */
+      if (dd.scrollHeight > dd.clientHeight) {
+        const top = o.offsetTop, bot = top + o.offsetHeight;
+        if (top < dd.scrollTop) dd.scrollTop = top - 4;
+        else if (bot > dd.scrollTop + dd.clientHeight) dd.scrollTop = bot - dd.clientHeight + 4;
+      }
+    }
     else inp.removeAttribute("aria-activedescendant");
   }
   function syncCombo(inp, dd) {
