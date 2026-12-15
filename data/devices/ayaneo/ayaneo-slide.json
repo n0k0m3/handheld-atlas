@@ -11,7 +11,7 @@
   "msrp_type": "msrp",
   "form_factor": "slider",
   "dims_mm": {
-    "handheld": { "w": 226, "h": 90, "d": 28.5, "d_max": 37.5 },
+    "handheld": { "w": 226, "h": 90, "d": 28.5, "d_max": 37.5, "d_point": "body" },
     "note": "Official size 226 x 90 x 28.5 mm (37.5 mm at the controller), screen closed. The screen slides up and tilts up to 30 degrees to show the keyboard."
   },
   "weight_g": {

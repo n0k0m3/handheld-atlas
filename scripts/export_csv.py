@@ -29,7 +29,7 @@ EXPORT_DIR = ROOT / "data" / "export"
 
 DEVICE_COLUMNS = [
     "id", "brand", "model", "variant", "status", "release_date", "msrp_usd", "msrp_ram_gb", "msrp_storage_gb", "msrp_type", "msrp_note", "form_factor",
-    "w", "h", "d", "weight_stated", "weight_measured",
+    "w", "h", "d", "d_max", "d_point", "weight_stated", "weight_measured",
     "soc_id", "soc_name", "ram_sizes", "ram_type", "ram_speed",
     "ssd_slots", "expansion", "ports_summary",
     "has_tb4", "has_tb5", "has_usb4", "has_oculink",
@@ -153,6 +153,8 @@ def device_row(d, soc_names):
         "w": g(d, "dims_mm.handheld.w"),
         "h": g(d, "dims_mm.handheld.h"),
         "d": g(d, "dims_mm.handheld.d"),
+        "d_max": g(d, "dims_mm.handheld.d_max"),
+        "d_point": g(d, "dims_mm.handheld.d_point"),
         "weight_stated": g(d, "weight_g.handheld.stated"),
         "weight_measured": g(d, "weight_g.handheld.measured"),
         "soc_id": d.get("soc_id"),

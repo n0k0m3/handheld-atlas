@@ -16,7 +16,7 @@
       "w": 313,
       "h": 138,
       "d": 22,
-      "d_max": 39.5
+      "d_max": 39.5, "d_point": "body"
     },
     "note": "Thickest point derived: 22 mm body + 17.5 mm battery pack (vendor gives no combined figure)"
   },

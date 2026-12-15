@@ -13,7 +13,7 @@
       "w": 292,
       "h": 123,
       "d": 28.5,
-      "d_max": 48.4
+      "d_max": 48.4, "d_point": "body"
     },
     "note": "Acer lists 292 x 112.7-123 x 28.5-48.4 mm. The height uses the maximum (123 mm). The thickness is the body; the thickest point is the grips."
   },

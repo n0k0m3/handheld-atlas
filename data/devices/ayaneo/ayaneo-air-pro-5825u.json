@@ -106,7 +106,7 @@
       "w": 224,
       "h": 89.5,
       "d": 21.6,
-      "d_max": 29.6
+      "d_max": 29.6, "d_point": "body"
     },
     "note": "Official size 224x89.5x29.6mm, thickness 21.6mm"
   },

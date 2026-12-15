@@ -1115,6 +1115,15 @@ button.tag:hover { filter: brightness(.95); }
     d._sub = [d.variant, d.variant && d.variant.includes(sn) ? null : sn].filter(Boolean).join(" · ") || d.brand;
   });
 
+  /* ---------- thickness ---------- */
+  /* d is the figure of the source, and d_point says where it was measured. It is not one measure over all rows,
+     so nothing ranks by d alone. thickMax is the thickest point as held, when the data states it.
+     thickTop is the largest figure that the data has: the real thickest point is that or more. */
+  const thickMax = (d) => { const h = dimsH(d); return h.d_max != null ? h.d_max : h.d_point === "thickest" && h.d ? h.d : null; };
+  const thickTop = (d) => { const h = dimsH(d); return h.d ? Math.max(h.d, h.d_max || 0) : null; };
+  const D_POINT = { body: "body", thickest: "thickest point" };
+  const thickText = (d) => { const h = dimsH(d); return h.d ? mm(h.d) + " mm" + (hasKey(D_POINT, h.d_point) ? ", " + D_POINT[h.d_point] : "") : null; };
+
   /* ---------- words for ports and storage ---------- */
   const FAST = ["TB5", "TB4", "USB4v2", "USB4", "OCuLink", "XG Mobile"];
   const C_ORDER = ["USB-C 3.2 Gen2", "USB-C 3.2 Gen1", "USB-C unspecified", "USB-C 2.0"];
@@ -1239,7 +1248,7 @@ button.tag:hover { filter: brightness(.95); }
     { k: "price", g: "Price", label: "MSRP", v: (d) => d.msrp_usd, t: priceTxt, mark: pmark, low: true, num: true },
     { k: "weight", g: "Size", label: "Weight", htip: "Measured weight where available, otherwise the stated one. meas. = measured; pack = with the battery pack on.", tip: (d) => [wH(d).measured != null ? "Measured weight" : "", ext(d) ? "with the battery pack on" : ""].filter(Boolean).join(", "), v: (d) => d._w, t: (d) => (d._w != null ? n0(d._w) + " g" : "—"), low: true, num: true,
       sub: (d) => { const w = wH(d); return [w.measured != null ? "meas." : "", ext(d) ? "pack" : ""].filter(Boolean).join(" · "); } },
-    { k: "dims", g: "Size", label: "W × H × D mm", v: (d) => { const h = dimsH(d); return h.w && h.h && h.d ? h.w * h.h * h.d : null; },
+    { k: "dims", g: "Size", label: "W × H × D mm", v: (d) => { const h = dimsH(d); return h.w && h.h && h.d ? h.w * h.h * thickTop(d) : null; },
       t: (d) => { const h = dimsH(d); return h.w ? mm(h.w) + "×" + mm(h.h) + "×" + mm(h.d) : "—"; }, sub: (d) => (dimsH(d).d_max != null ? mm(dimsH(d).d_max) + " at grip" : ""), nodelta: true, num: true },
     { k: "soc", g: "Performance", label: "SoC", v: (d) => socName(d.soc_id), t: (d) => socName(d.soc_id), sub: (d) => (((socOf(d) || {}).igpu || {}).name || "").replace(/\(([^()\s]+) ([^()\s]+)\)$/, "($1\u00a0$2)"), text: true },
     { k: "cpu", g: "Performance", label: "CPU Mark", v: (d) => scoreOf(d, "cpu_mark"), t: (d) => n0(scoreOf(d, "cpu_mark")) || "—", num: true, strong: true },
@@ -1272,8 +1281,9 @@ button.tag:hover { filter: brightness(.95); }
       ["Weight", (d) => (d._w != null ? n0(d._w) + " g" + (ext(d) ? " with pack" : "") : "—"), (d) => d._w, "low"],
       ["Width", (d) => (dimsH(d).w ? mm(dimsH(d).w) + " mm" : "—"), (d) => dimsH(d).w || null, "n"],
       ["Height", (d) => (dimsH(d).h ? mm(dimsH(d).h) + " mm" : "—"), (d) => dimsH(d).h || null, "n"],
-      ["Thickness", (d) => (dimsH(d).d ? mm(dimsH(d).d) + " mm" : "—"), (d) => dimsH(d).d || null, "low"],
-      ["Thickest point", (d) => (dimsH(d).d_max != null ? mm(dimsH(d).d_max) + " mm" : "—"), (d) => (dimsH(d).d_max != null ? dimsH(d).d_max : null), "low"]]],
+      /* No verdict on the stated thickness: one row may hold the thin part of the body and the next the grips. */
+      ["Thickness, as stated", (d) => thickText(d) || "—"],
+      ["Thickest point", (d) => (thickMax(d) != null ? mm(thickMax(d)) + " mm" : "—"), thickMax, "low"]]],
     ["Performance", [
       ["SoC", (d) => socName(d.soc_id)],
       ["iGPU", (d) => ((socOf(d) || {}).igpu || {}).name || "—"],
@@ -1363,7 +1373,7 @@ button.tag:hover { filter: brightness(.95); }
     { k: "weight", g: "Size & weight", label: "Weight", type: "range", v: (d) => d._w, step: 10, fmt: (x) => n0(x) + " g", none: "a weight" },
     { k: "width", g: "Size & weight", label: "Width", type: "range", v: (d) => dimsH(d).w || null, step: 5, fmt: (x) => x + " mm", none: "a width" },
     { k: "height", g: "Size & weight", label: "Height", type: "range", v: (d) => dimsH(d).h || null, step: 5, fmt: (x) => x + " mm", none: "a height" },
-    { k: "thick", g: "Size & weight", label: "Thickness", type: "range", v: (d) => dimsH(d).d || null, step: 1, fmt: (x) => x + " mm", none: "a thickness" },
+    { k: "thick", g: "Size & weight", label: "Thickness", type: "range", v: thickTop, step: 1, fmt: (x) => x + " mm", none: "a thickness", note: "The largest thickness figure that the data has. Where a source gives one figure and does not say where it was measured, the grips can be thicker." },
     { k: "wh", g: "Battery", label: "Battery capacity", type: "range", v: (d) => (d.battery || {}).wh, step: 1, fmt: (x) => x + " Wh", none: "a capacity" },
     { k: "charge", g: "Battery", label: "Charging", type: "range", v: (d) => (d.battery || {}).charge_w, step: 5, fmt: (x) => x + " W", none: "a charging figure" },
     { k: "pack", g: "Battery", label: "Battery type", type: "multi", v: (d) => { const b = d.battery || {}; return [b.external === true ? "external" : b.external === false ? "internal" : "unknown"]; }, lab: { internal: "Built in", external: "External pack" }, order: ["internal", "external"] },
@@ -2491,6 +2501,7 @@ button.tag:hover { filter: brightness(.95); }
   function grpSize(d) {
     const dm = d.dims_mm || {}, h = dimsH(d), wg = d.weight_g || {}, w = wH(d), R = [];
     R.push(["Size as held", sv(mm(h.w) + "×" + mm(h.h) + "×" + mm(h.d) + " mm", own(d, ["dims_mm.handheld.w", "dims_mm.handheld.h", "dims_mm.handheld.d"]), true)]);
+    R.push(["Thickness", sv(thickText(d), own(d, ["dims_mm.handheld.d"]), true) + (h.d_point === "unknown" ? sub("The source gives one figure and does not say where it was measured.") : "")]);
     if (h.d_max != null) R.push(["Thickest point", sv(mm(h.d_max) + " mm", own(d, ["dims_mm.handheld.d_max"]), true)]);
     [["tablet_only", "Tablet only"], ["closed", "Closed"], ["with_keyboard", "With keyboard"], ["without_battery", "Without battery module"]].forEach((k) => {
       const x = dm[k[0]];

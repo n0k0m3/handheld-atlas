@@ -16,7 +16,7 @@
       "w": 263.6,
       "h": 98.2,
       "d": 22.6,
-      "d_max": null
+      "d_max": null, "d_point": "thickest"
     },
     "note": "Vendor gives 22.6 mm as the thickest point."
   },

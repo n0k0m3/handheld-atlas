@@ -11,7 +11,7 @@
   "msrp_type": "msrp",
   "form_factor": "3-in-1",
   "dims_mm": {
-    "handheld": { "w": 364, "h": 171, "d": 15.9, "d_max": null },
+    "handheld": { "w": 364, "h": 171, "d": 15.9, "d_max": null, "d_point": "unknown" },
     "tablet_only": null,
     "note": "Acer lists 36.4 (W) x 17.1 (D) x 1.59 (H) cm and does not say whether the controllers are attached. The 364 mm width implies controllers attached. 15.9 mm is the tablet body; the grips are likely thicker."
   },

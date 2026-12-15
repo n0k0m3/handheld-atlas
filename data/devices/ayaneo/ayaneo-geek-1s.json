@@ -11,7 +11,7 @@
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
-    "handheld": { "w": 264.5, "h": 105.5, "d": 22.3, "d_max": 36.9 },
+    "handheld": { "w": 264.5, "h": 105.5, "d": 22.3, "d_max": 36.9, "d_point": "body" },
     "note": "Official size: 264.5*105.5*22.3mm, top of controller 36.9mm"
   },
   "weight_g": {

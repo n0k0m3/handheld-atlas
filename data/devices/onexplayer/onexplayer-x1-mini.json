@@ -15,7 +15,7 @@
       "w": 315,
       "h": 129.2,
       "d": 20,
-      "d_max": 44
+      "d_max": 44, "d_point": "body"
     },
     "tablet_only": {
       "w": 210.6,

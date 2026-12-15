@@ -16,7 +16,7 @@
       "w": 321,
       "h": 130,
       "d": 25,
-      "d_max": 48
+      "d_max": 48, "d_point": "body"
     },
     "note": "MSI WxDxH: 296-321 x 130 x 25-48 mm. The width uses the larger value."
   },

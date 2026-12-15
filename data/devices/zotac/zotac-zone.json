@@ -11,7 +11,7 @@
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
-    "handheld": { "w": 285, "h": 115, "d": 35, "d_max": null },
+    "handheld": { "w": 285, "h": 115, "d": 35, "d_max": null, "d_point": "unknown" },
     "note": "Final retail dimensions from the TechPowerUp spec table. Computex 2024 prototype figures (310 x 125-135 x 40 mm) do not apply to the retail unit."
   },
   "weight_g": {

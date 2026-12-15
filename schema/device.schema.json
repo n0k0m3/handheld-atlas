@@ -227,12 +227,13 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["w", "h", "d"],
-      "description": "w = width across the grips, h = height top to bottom as held, d = thickness. Millimetres.",
+      "description": "w = width across the grips, h = height top to bottom as held, d = the thickness figure of the source (d_point says where it was measured), d_max = the thickest point as held. Millimetres.",
       "properties": {
         "w": { "type": "number" },
         "h": { "type": "number" },
-        "d": { "type": "number" },
-        "d_max": { "type": ["number", "null"], "description": "Thickness at the grips when the vendor lists two values" }
+        "d": { "type": "number", "description": "The thickness figure that the source gives. d_point says where it was measured." },
+        "d_max": { "type": ["number", "null"], "description": "The thickest point as held (grips, controllers and battery pack on) when a source gives it and it is larger than d. Null when the source gives one figure." },
+        "d_point": { "enum": ["body", "thickest", "unknown"], "description": "Where d was measured. body = the body without its thickest parts (grips, sticks, controllers, battery pack); many vendors call it the thinnest point; always so when d_max is set. thickest = the source says that d is the thickest point. unknown = the source gives one figure and does not say. Required for handheld. The site compares and filters the thickest known figure, not d alone." }
       }
     },
     "dimsOrNull": { "anyOf": [ { "$ref": "#/$defs/dims" }, { "type": "null" } ] },

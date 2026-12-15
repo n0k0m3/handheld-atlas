@@ -9,7 +9,7 @@
   "msrp_usd": null,
   "form_factor": "classic",
   "dims_mm": {
-    "handheld": { "w": 310, "h": 135, "d": 40, "d_max": null },
+    "handheld": { "w": 310, "h": 135, "d": 40, "d_max": null, "d_point": "unknown" },
     "note": "Pre-launch figure reported by PCGH at Gamescom 2025. It equals the Computex 2024 prototype figure of the first Zone (retail Zone: 285 x 115 x 35 mm), so treat it as provisional."
   },
   "weight_g": {

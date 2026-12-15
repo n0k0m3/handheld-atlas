@@ -9,7 +9,7 @@
   "msrp_usd": null,
   "form_factor": "classic",
   "dims_mm": {
-    "handheld": { "w": 256, "h": 113.5, "d": 22.5, "d_max": null },
+    "handheld": { "w": 256, "h": 113.5, "d": 22.5, "d_max": null, "d_point": "unknown" },
     "note": "Acer lists 25.6 (W) x 11.35 (D) x 2.25 (H) cm. Acer's D is the height as held and H is the thickness. 22.5 mm is likely the body thickness, not the grips."
   },
   "weight_g": {

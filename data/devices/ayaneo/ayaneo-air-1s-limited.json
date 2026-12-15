@@ -11,7 +11,7 @@
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
-    "handheld": { "w": 224, "h": 89.5, "d": 18, "d_max": null },
+    "handheld": { "w": 224, "h": 89.5, "d": 18, "d_max": null, "d_point": "unknown" },
     "note": "Official size 224 x 89.5 x 18 mm. Same footprint as the Standard Edition, 3.6 mm thinner."
   },
   "weight_g": {

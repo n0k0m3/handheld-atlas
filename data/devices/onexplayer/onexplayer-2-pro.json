@@ -15,7 +15,7 @@
       "w": 310,
       "h": 127,
       "d": 23,
-      "d_max": null
+      "d_max": null, "d_point": "unknown"
     },
     "tablet_only": {
       "w": 208,

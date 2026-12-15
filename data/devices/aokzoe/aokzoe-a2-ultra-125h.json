@@ -13,7 +13,7 @@
       "w": 265,
       "h": 105,
       "d": 22,
-      "d_max": null
+      "d_max": null, "d_point": "body"
     },
     "note": "NOT sourced for the A2 Ultra. Values copied from the AOKZOE A2 spec sheet because the A2 Ultra keeps the A2 design (Kuai Technology hands-on). Replace when a vendor figure appears."
   },

@@ -15,7 +15,7 @@
       "w": 285,
       "h": 125,
       "d": 21,
-      "d_max": 40
+      "d_max": 40, "d_point": "body"
     },
     "note": "Same chassis as the HX 370 model. Vendor store gives 21 mm at the thinnest part. Liliputing gives 285 x 125 x 40 mm from the crowdfunding specs."
   },

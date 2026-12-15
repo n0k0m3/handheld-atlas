@@ -15,7 +15,7 @@
       "w": 294,
       "h": 117,
       "d": 21.2,
-      "d_max": null
+      "d_max": null, "d_point": "body"
     },
     "note": "MSI WxDxH: 294 x 117 x 21.2 mm. Notebookcheck gives about 34 mm thickness with the grips."
   },

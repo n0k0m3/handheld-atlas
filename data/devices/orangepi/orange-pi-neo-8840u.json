@@ -11,7 +11,7 @@
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
-    "handheld": { "w": 259, "h": 107, "d": 19.9, "d_max": null },
+    "handheld": { "w": 259, "h": 107, "d": 19.9, "d_max": null, "d_point": "unknown" },
     "note": "Same chassis as the 7840U model. Official spec: 259 x 107 x 19.9 mm."
   },
   "weight_g": {

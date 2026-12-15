@@ -11,7 +11,7 @@
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
-    "handheld": { "w": 305, "h": 134, "d": 22, "d_max": null },
+    "handheld": { "w": 305, "h": 134, "d": 22, "d_max": null, "d_point": "unknown" },
     "note": "Acer lists 30.5 (W) x 13.4 (D) x 2.2 (H) cm. Acer's D is the height as held and H is the thickness."
   },
   "weight_g": {

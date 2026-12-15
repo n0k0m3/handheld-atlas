@@ -11,7 +11,7 @@
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
-    "handheld": { "w": 290, "h": 121, "d": 27.5, "d_max": 50.9 },
+    "handheld": { "w": 290, "h": 121, "d": 27.5, "d_max": 50.9, "d_point": "body" },
     "note": "ASUS: 29.0 x 12.1 x 2.75 ~ 5.09 cm (W x D x H). The thickness is the thinnest point; the thickest point is the grips."
   },
   "weight_g": {

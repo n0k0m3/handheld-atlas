@@ -15,7 +15,7 @@
       "w": 289.8,
       "h": 115,
       "d": 22.4,
-      "d_max": 34.8
+      "d_max": 34.8, "d_point": "body"
     },
     "note": "Official: 289.8 x 115 x 22.4 mm, grip area 34.8 mm. Same body for the OLED and LCD panels."
   },

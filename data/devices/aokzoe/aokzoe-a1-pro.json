@@ -15,7 +15,7 @@
       "w": 285,
       "h": 125,
       "d": 21,
-      "d_max": null
+      "d_max": null, "d_point": "body"
     },
     "note": "Vendor gives 21 mm at the thinnest point."
   },

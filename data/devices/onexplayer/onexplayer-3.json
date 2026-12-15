@@ -16,7 +16,7 @@
       "w": 313,
       "h": 138,
       "d": 22,
-      "d_max": null
+      "d_max": null, "d_point": "body"
     },
     "tablet_only": null,
     "note": "Vendor: 313 x 138 x 22 mm at the thinnest point (with controllers, by matching the X2 Mini sheet)."

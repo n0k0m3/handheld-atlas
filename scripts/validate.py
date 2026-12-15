@@ -88,6 +88,16 @@ def check_device(path, data, soc_ids, want_outlines, errors, warns):
         if isinstance(v, (int, float)) and not (lo <= v <= hi):
             warns.append(f"{path}: {dotted}={v} outside {lo}-{hi}")
 
+    # Thickness: d is the figure of the source, d_point says where it was measured.
+    hh = get_path(data, "dims_mm.handheld") or {}
+    point, dmax = hh.get("d_point"), hh.get("d_max")
+    if point is None:
+        errors.append(f"{path}: dims_mm.handheld.d_point is missing (body, thickest or unknown)")
+    elif dmax is not None and point != "body":
+        errors.append(f"{path}: dims_mm.handheld.d_point must be 'body' when d_max is set")
+    if dmax is not None and isinstance(hh.get("d"), (int, float)) and dmax <= hh["d"]:
+        errors.append(f"{path}: dims_mm.handheld.d_max={dmax} must be larger than d={hh['d']}")
+
     # The price belongs to one configuration. It must be a configuration of this row.
     cfg = data.get("msrp_config") or {}
     for key, dotted in (("ram_gb", "ram.sizes_gb"), ("storage_gb", "storage.capacities_gb")):

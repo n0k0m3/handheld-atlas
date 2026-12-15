@@ -11,7 +11,7 @@
   "msrp_type": "preorder",
   "form_factor": "classic",
   "dims_mm": {
-    "handheld": { "w": 237, "h": 91.4, "d": 23.1, "d_max": null },
+    "handheld": { "w": 237, "h": 91.4, "d": 23.1, "d_max": null, "d_point": "unknown" },
     "note": "Official size: 237mm x 91.4mm, thickness 23.1mm. The 7320U and i3-1215U versions list the same size"
   },
   "weight_g": {

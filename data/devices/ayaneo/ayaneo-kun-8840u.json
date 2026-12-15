@@ -11,7 +11,7 @@
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
-    "handheld": { "w": 312.4, "h": 132.5, "d": 21.9, "d_max": 37.6 },
+    "handheld": { "w": 312.4, "h": 132.5, "d": 21.9, "d_max": 37.6, "d_point": "body" },
     "note": "Official size 312.4 x 132.5 x 21.9 mm, 37.6 mm at the controller grips (same chassis as the 7840U model)"
   },
   "weight_g": {
