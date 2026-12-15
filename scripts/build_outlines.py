@@ -7,6 +7,7 @@ Usage:
     uv run build_outlines.py --slugs a b                   # only these device ids
     uv run build_outlines.py --brand gpd --index-name gpd  # index -> outlines/index.gpd.json
     uv run build_outlines.py --merge                       # merge outlines/index.*.json into index.json
+    uv run build_outlines.py --allow-downgrade             # may replace a traced outline with a box
 
 For each device and view:
 1. Look for images/raw/<slug>/<view>.<ext>. For a clamshell top view,
@@ -14,13 +15,20 @@ For each device and view:
 2. If an image exists, run trace_outline.py on it in a separate
    `python -I` process (the image is untrusted).
 3. If there is no image, or the tracer fails, write a spec box (box_outline.py).
+   A box never replaces a traced outline: the traced files are reviewed work, and
+   the images that made them are not in git. The run keeps the traced file and
+   exits non-zero. Pass --allow-downgrade to write the box.
+4. If images/raw/ does not exist at all, stop before any file is written.
+   A clone has no images until fetch_images.py runs.
 
 Trace dimensions:
     top, bottom   dims_mm.handheld w x h (closed_top uses dims_mm.closed when set)
     side          dims_mm.handheld h x d
 
 Writes outlines/<slug>.<view>.svg and an index:
-    {slug: {view: {kind: "traced"|"box", source: url|null, aspect_err: float|null}}}
+    {slug: {view: {kind: "traced"|"box", source: url|null, aspect_err: float|null,
+                   reason: "no_image"|"trace_failed" (box only),
+                   kept: "no_image"|"trace_failed" (a traced file that this run did not rebuild)}}}
 A run with no --slugs/--brand replaces the index file. A filtered run updates
 only its own slugs. Parallel runs should each use their own --index-name, then
 one --merge run combines them. --merge only merges; it traces nothing.
@@ -103,13 +111,26 @@ def run_tracer(img, w, h, out, slug, view, source):
     return r.returncode == 0, (msg[-1] if msg else f"tracer exit {r.returncode}")
 
 
-def build_device(path, device):
-    """Write the three views of one device. Return {view: index entry}."""
+def traced_entry(out):
+    """Return the index entry of an existing traced outline file, or None."""
+    try:
+        o = parse_svg(out)
+    except (OSError, ValueError):
+        return None
+    if o["kind"] != "traced":
+        return None
+    src = o["source"] if (o["source"] or "").startswith(("http://", "https://")) else None
+    return {"kind": "traced", "source": src, "aspect_err": o["aspect_err"]}
+
+
+def build_device(path, device, allow_downgrade=False):
+    """Write the three views of one device. Return ({view: index entry}, number of kept traced views)."""
     slug = device["id"]
-    entries = {}
+    entries, kept = {}, 0
     for view in VIEWS:
         out = OUT_DIR / f"{slug}.{view}.svg"
         img, raw_view = image_for(device, view)
+        reason = "no_image"
         if img is not None:
             w, h = trace_dims(device, view, raw_view)
             url = image_url(slug, raw_view)
@@ -119,13 +140,20 @@ def build_device(path, device):
                 entries[view] = {"kind": "traced", "source": url, "aspect_err": parsed["aspect_err"]}
                 print(f"  {view:6} traced from {raw_view}: aspect_err={parsed['aspect_err']:.3f}")
                 continue
-            print(f"  {view:6} trace failed ({img.name}): {msg}; using box")
+            reason = "trace_failed"
+            print(f"  {view:6} trace failed ({img.name}): {msg}")
+        old = None if allow_downgrade else traced_entry(out)
+        if old is not None:
+            # The existing traced outline is better than a box, and this run cannot rebuild it.
+            entries[view] = dict(old, kept=reason)
+            kept += 1
+            print(f"  {view:6} KEPT the traced outline ({reason.replace('_', ' ')}); --allow-downgrade writes a box")
+            continue
         svg, _, _ = box_svg(device, view, device_source(path))
         write_atomic(out, svg)
-        entries[view] = {"kind": "box", "source": None, "aspect_err": None}
-        if img is None:
-            print(f"  {view:6} box (no image)")
-    return entries
+        entries[view] = {"kind": "box", "source": None, "aspect_err": None, "reason": reason}
+        print(f"  {view:6} box ({reason.replace('_', ' ')})")
+    return entries, kept
 
 
 def load_index(path):
@@ -161,6 +189,8 @@ def main(argv=None):
     ap.add_argument("--brand", metavar="DIR", help="only data/devices/<DIR>/")
     ap.add_argument("--index-name", metavar="NAME", help="write outlines/index.<NAME>.json instead of index.json")
     ap.add_argument("--merge", action="store_true", help="merge outlines/index.*.json into outlines/index.json and exit")
+    ap.add_argument("--allow-downgrade", action="store_true",
+                    help="write a spec box over a traced outline when its image is missing or its trace fails")
     args = ap.parse_args(argv)
 
     if args.merge:
@@ -178,8 +208,14 @@ def main(argv=None):
         print("no device files match")
         return 1
 
+    if not RAW_DIR.is_dir() and not args.allow_downgrade:
+        print(f"ERROR {RAW_DIR.relative_to(ROOT)}/ does not exist, so no outline can be traced.\n"
+              "      Run fetch_images.py first. Nothing was written.\n"
+              "      To write spec boxes for every view on purpose, pass --allow-downgrade.")
+        return 1
+
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    built, errors = {}, 0
+    built, errors, kept = {}, 0, 0
     for path in paths:
         try:
             device = json.loads(path.read_text())
@@ -187,7 +223,8 @@ def main(argv=None):
             if slug != path.stem or not SLUG_RE.match(slug):
                 raise ValueError(f"id {slug!r} does not match the file name")
             print(f"{slug}")
-            built[slug] = build_device(path, device)
+            built[slug], k = build_device(path, device, args.allow_downgrade)
+            kept += k
         except (OSError, ValueError, KeyError, TypeError) as e:
             errors += 1
             print(f"ERROR {path.relative_to(ROOT)}: {e}")
@@ -201,9 +238,13 @@ def main(argv=None):
 
     traced = sum(1 for v in built.values() for e in v.values() if e["kind"] == "traced")
     boxes = sum(1 for v in built.values() for e in v.values() if e["kind"] == "box")
-    print(f"\n{len(built)} device(s): {traced} traced view(s), {boxes} box view(s), {errors} error(s)"
-          f" -> {index_path.relative_to(ROOT)}")
-    return 1 if errors else 0
+    failed = sum(1 for v in built.values() for e in v.values() if e.get("reason") == "trace_failed")
+    print(f"\n{len(built)} device(s): {traced} traced view(s), {boxes} box view(s)"
+          f" ({failed} after a failed trace), {errors} error(s) -> {index_path.relative_to(ROOT)}")
+    if kept:
+        print(f"ERROR {kept} traced outline(s) were kept, not rebuilt: the image is missing or its trace failed.\n"
+              "      Fetch the images again, or pass --allow-downgrade to replace them with boxes.")
+    return 1 if errors or kept else 0
 
 
 if __name__ == "__main__":

@@ -8,12 +8,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "acer-nitro-blaze-7": {
@@ -25,29 +27,34 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "acer-nitro-blaze-8": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "acer-predator-atlas-7": {
@@ -59,12 +66,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "acer-predator-atlas-7-g3": {
@@ -76,12 +85,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "acer-predator-atlas-8": {
@@ -93,12 +104,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "acer-predator-atlas-8-g3": {
@@ -110,12 +123,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "aokzoe-a1": {
@@ -127,12 +142,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "aokzoe-a1-pro": {
@@ -144,12 +161,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "aokzoe-a1x": {
@@ -161,12 +180,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "aokzoe-a1x-8840u": {
@@ -178,12 +199,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "aokzoe-a2": {
@@ -195,7 +218,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "traced",
@@ -212,7 +236,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "traced",
@@ -229,7 +254,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "traced",
@@ -246,12 +272,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-2s-7840u": {
@@ -263,12 +291,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-2s-8840u": {
@@ -280,12 +310,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-3-8840u": {
@@ -297,12 +329,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-3-hx370": {
@@ -314,12 +348,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-air-1s-7840u": {
@@ -331,12 +367,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-air-1s-8840u": {
@@ -348,12 +386,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-air-1s-limited": {
@@ -365,12 +405,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-air-5560u": {
@@ -382,12 +424,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-air-plus-6800u": {
@@ -399,12 +443,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-air-pro-5560u": {
@@ -416,12 +462,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-air-pro-5825u": {
@@ -433,148 +481,174 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-flip-1s-ds-8840u": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-flip-1s-ds-hx370": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-flip-1s-kb-8840u": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-flip-1s-kb-hx370": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-flip-ds-7840u": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-flip-ds-8840u": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-flip-kb-7840u": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-flip-kb-8840u": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-geek-1s": {
@@ -586,12 +660,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-geek-6600u": {
@@ -603,12 +679,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-geek-6800u": {
@@ -620,12 +698,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-konkr-fit-hx370": {
@@ -637,12 +717,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-konkr-fit-hx470": {
@@ -654,12 +736,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-kun-7840u": {
@@ -671,12 +755,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-kun-8840u": {
@@ -688,12 +774,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-next-5800u": {
@@ -705,12 +793,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-next-5825u": {
@@ -722,12 +812,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-next-ii-385": {
@@ -739,12 +831,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-next-ii-395": {
@@ -756,29 +850,34 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayaneo-slide": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "trace_failed"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "ayn-loki-max": {
@@ -790,12 +889,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-4-2022": {
@@ -807,12 +908,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-4-2023": {
@@ -824,12 +927,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-4-2023-7640u": {
@@ -841,12 +946,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-4-2024": {
@@ -858,12 +965,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-4-2024-8640u": {
@@ -875,12 +984,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-4-2025": {
@@ -892,12 +1003,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-5-385": {
@@ -909,12 +1022,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-5-388": {
@@ -926,12 +1041,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-5-395": {
@@ -943,301 +1060,354 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-max-2-2022": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-max-2-2022-1260p": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-max-2-2023": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-max-2-2023-7640u": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-max-2-2024": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-max-2-2024-8640u": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-max-2-2025": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-max-2-2025-8840u": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-max-3-388": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-max-3-395": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-mini-2023": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-mini-2023-7640u": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-mini-2024": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-mini-2024-8640u": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-mini-2025": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-mini-2025-365": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "gpd-win-mini-2025-8840u": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "legion-go": {
@@ -1249,7 +1419,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "traced",
@@ -1266,12 +1437,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "legion-go-2-z2": {
@@ -1283,12 +1456,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "legion-go-s-z1-extreme": {
@@ -1300,7 +1475,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "trace_failed"
   },
   "bottom": {
    "kind": "traced",
@@ -1317,7 +1493,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "trace_failed"
   },
   "bottom": {
    "kind": "traced",
@@ -1334,7 +1511,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "traced",
@@ -1351,12 +1529,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "msi-claw-8-ai-plus": {
@@ -1368,7 +1548,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "traced",
@@ -1385,12 +1566,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "msi-claw-8-ex-ai-plus-cg3m": {
@@ -1402,12 +1585,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "msi-claw-a1m-135h": {
@@ -1419,12 +1604,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "msi-claw-a1m-155h": {
@@ -1436,12 +1623,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "msi-claw-a8": {
@@ -1453,12 +1642,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexfly-7840u": {
@@ -1470,12 +1661,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexfly-8840u": {
@@ -1487,12 +1680,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexfly-apex-385": {
@@ -1504,12 +1699,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexfly-apex-388": {
@@ -1521,12 +1718,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexfly-apex-395": {
@@ -1538,12 +1737,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexfly-apex-air": {
@@ -1555,12 +1756,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexfly-f1-pro-365": {
@@ -1572,12 +1775,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexfly-f1-pro-8840u": {
@@ -1589,12 +1794,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexfly-f1-pro-hx370": {
@@ -1606,12 +1813,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-2": {
@@ -1623,12 +1832,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-2-pro": {
@@ -1640,12 +1851,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-2-pro-1360p": {
@@ -1657,12 +1870,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-2-pro-8840u": {
@@ -1674,12 +1889,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-3": {
@@ -1691,63 +1908,74 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "trace_failed"
   }
  },
  "onexplayer-g1": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-g1-255h": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-g1-8840u": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-mini-1195g7": {
@@ -1759,12 +1987,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-mini-5800u": {
@@ -1776,12 +2006,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-mini-pro-1260p": {
@@ -1793,12 +2025,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-mini-pro-6800u": {
@@ -1810,12 +2044,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x1-125h": {
@@ -1827,12 +2063,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x1-155h": {
@@ -1844,12 +2082,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x1-8840u": {
@@ -1861,12 +2101,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x1-air": {
@@ -1878,12 +2120,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x1-air-228v": {
@@ -1895,12 +2139,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x1-mini": {
@@ -1912,12 +2158,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x1-mini-hx370": {
@@ -1929,12 +2177,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x1-pro": {
@@ -1946,12 +2196,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x1-pro-255h": {
@@ -1963,12 +2215,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x1-pro-hx470": {
@@ -1980,29 +2234,34 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x2": {
   "top": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x2-air": {
@@ -2014,12 +2273,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x2-mini": {
@@ -2031,12 +2292,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "onexplayer-x2-mini-pro-388": {
@@ -2048,12 +2311,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "orange-pi-neo-7840u": {
@@ -2065,12 +2330,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "orange-pi-neo-8840u": {
@@ -2082,12 +2349,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "rog-ally-x": {
@@ -2099,7 +2368,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "trace_failed"
   },
   "bottom": {
    "kind": "traced",
@@ -2116,7 +2386,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "trace_failed"
   },
   "bottom": {
    "kind": "traced",
@@ -2133,7 +2404,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "trace_failed"
   },
   "bottom": {
    "kind": "traced",
@@ -2150,7 +2422,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "trace_failed"
   },
   "bottom": {
    "kind": "traced",
@@ -2167,7 +2440,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "trace_failed"
   },
   "bottom": {
    "kind": "traced",
@@ -2184,7 +2458,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "trace_failed"
   },
   "bottom": {
    "kind": "traced",
@@ -2201,12 +2476,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "steam-deck-oled": {
@@ -2218,12 +2495,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "suiplay-0x1": {
@@ -2235,12 +2514,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  },
  "zotac-zone": {
@@ -2252,7 +2533,8 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "traced",
@@ -2269,12 +2551,14 @@
   "side": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   },
   "bottom": {
    "kind": "box",
    "source": null,
-   "aspect_err": null
+   "aspect_err": null,
+   "reason": "no_image"
   }
  }
 }
