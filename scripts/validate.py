@@ -11,8 +11,11 @@ parse, name its own device and view, and have the size of the device data, so
 that the true-scale drawing and the printed numbers agree. After a size change
 in a device file, run build_outlines.py.
 
-Errors exit 1. Range checks and undocumented nulls are warnings only.
+Errors exit 1. A value outside its sanity range, a date that is not a real
+date and a brand that does not match its folder are errors. A null field
+without an unresolved entry is a warning only.
 """
+import datetime
 import json
 import pathlib
 import sys
@@ -32,17 +35,29 @@ OUT_DIR = ROOT / "outlines"
 # An outline and the device data may differ by this much, in mm.
 OUTLINE_TOL_MM = 0.1
 
-# (low, high) inclusive. Outside the range is a warning, not an error.
+# (low, high) inclusive. These are sanity limits, wider than any handheld in the
+# data, so a value outside is a typing error (6370 for 637 g, a sign, a unit).
+# Outside the range is an error. Widen a limit when a real device needs it.
 RANGES = {
-    "weight_g.handheld.stated": (350, 1500),
-    "weight_g.handheld.measured": (350, 1500),
-    "dims_mm.handheld.w": (180, 400),
-    "dims_mm.handheld.h": (80, 200),
-    "dims_mm.handheld.d": (12, 55),
-    "screen.size_in": (5, 12),
-    "screen.refresh_hz": (60, 240),
-    "battery.wh": (30, 130),
+    "msrp_usd": (100, 10000),
+    "weight_g.handheld.stated": (300, 2000),
+    "weight_g.handheld.measured": (300, 2000),
+    "dims_mm.handheld.w": (150, 420),
+    "dims_mm.handheld.h": (70, 220),
+    "dims_mm.handheld.d": (8, 70),
+    "dims_mm.handheld.d_max": (15, 80),
+    "screen.size_in": (4.5, 13),
+    "screen.res_w": (640, 5120),
+    "screen.res_h": (480, 3200),
+    "screen.refresh_hz": (30, 360),
+    "screen.nits_peak": (100, 5000),
+    "screen.nits_sdr": (100, 5000),
+    "battery.wh": (15, 200),
+    "battery.charge_w": (10, 400),
+    "ram.speed_mts": (1600, 12000),
 }
+DATE_FIELDS = ("announce_date", "release_date")
+DATE_RANGE = (datetime.date(2015, 1, 1), datetime.date(2035, 12, 31))
 
 # The site serves /home, /browse, /compare and /index as screens before it
 # looks up a device id, so a device with one of these ids could never open its
@@ -142,8 +157,29 @@ def check_device(path, data, soc_ids, want_outlines, errors, warns):
 
     for dotted, (lo, hi) in RANGES.items():
         v = get_path(data, dotted)
-        if isinstance(v, (int, float)) and not (lo <= v <= hi):
-            warns.append(f"{path}: {dotted}={v} outside {lo}-{hi}")
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and not (lo <= v <= hi):
+            errors.append(f"{path}: {dotted}={v} is outside {lo}-{hi}; fix the value, or widen RANGES for a real device")
+
+    # The schema pattern accepts any digits. A date (YYYY, YYYY-MM or YYYY-MM-DD) must be a real one.
+    for key in DATE_FIELDS:
+        v = data.get(key)
+        if isinstance(v, str):
+            try:
+                day = datetime.date.fromisoformat(v + "-01-01"[len(v) - 4:] if len(v) in (4, 7) else v)
+            except ValueError:
+                errors.append(f"{path}: {key}={v!r} is not a real date (YYYY, YYYY-MM or YYYY-MM-DD)")
+                continue
+            if not (DATE_RANGE[0] <= day <= DATE_RANGE[1]):
+                errors.append(f"{path}: {key}={v} is outside {DATE_RANGE[0]} to {DATE_RANGE[1]}")
+
+    # One spelling per brand: the brand in lower-case letters and digits is the folder name.
+    brand = data.get("brand")
+    if isinstance(brand, str):
+        if brand != brand.strip() or "  " in brand:
+            errors.append(f"{path}: brand {brand!r} has extra spaces")
+        folded = "".join(ch for ch in brand.lower() if ch.isalnum())
+        if path.resolve().parent.parent == DEV_DIR and folded != path.parent.name:
+            errors.append(f"{path}: brand {brand!r} does not match its folder '{path.parent.name}'")
 
     # Thickness: d is the figure of the source, d_point says where it was measured.
     hh = get_path(data, "dims_mm.handheld") or {}

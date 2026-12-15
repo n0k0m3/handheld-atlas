@@ -188,6 +188,7 @@
   "fingerprint": true,
   "notes": "Status rule differs here: the official 'Release Date August 2026' is treated as an announcement month, because only presales (China 2026-09, Indiegogo 2026-09-02, DroiX shipping 2026-12-15) were found and no retail units have shipped. The price shown is the Indiegogo price of 388 / 32 GB / 1 TB (list US$1,999). The official page lists no mini SSD slot. LPDDR5X is soldered by design.",
   "unresolved": [
+    { "field": "dims_mm.without_battery.d_max", "reason": "GPD gives one thickness (34 mm) for the body without the modules" },
     {
       "field": "announce_date",
       "reason": "official pages give a launch month only; no dated announcement sourced"
