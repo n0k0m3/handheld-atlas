@@ -1371,7 +1371,7 @@ button.tag:hover { filter: brightness(.95); }
     { k: "size", g: "Display", label: "Screen size", type: "range", v: (d) => (d.screen || {}).size_in, step: 0.1, fmt: (x) => x + "″", none: "a screen size" },
     { k: "res", g: "Display", label: "Resolution", type: "multi", v: (d) => { const s = d.screen || {}; return [s.res_w && s.res_h ? s.res_w + "×" + s.res_h : "unknown"]; }, order: (a, b) => a.split("×").reduce((m, x) => m * x, 1) - b.split("×").reduce((m, x) => m * x, 1) },
     /* screen.panel holds the vendor's word. AMOLED is an OLED, and LTPS is a backplane of an LCD, so the filter goes by technology. */
-    { k: "panel", g: "Display", label: "Panel", type: "multi", v: (d) => { const p = (d.screen || {}).panel; return [p == null || p === "" ? "unknown" : hasKey(PANEL_TECH, p) ? PANEL_TECH[p] : String(p)]; }, order: ["OLED", "LCD"] },
+    { k: "panel", g: "Display", label: "Panel", type: "multi", v: (d) => { const p = (d.screen || {}).panel; return [p == null || p === "" ? "unknown" : hasKey(PANEL_TECH, p) ? PANEL_TECH[p] : String(p)]; }, order: ["OLED", "LCD"], alias: PANEL_TECH },
     { k: "hz", g: "Display", label: "Refresh rate", type: "range", v: (d) => (d.screen || {}).refresh_hz, step: 5, fmt: (x) => x + " Hz", none: "a refresh rate" },
     { k: "disp", g: "Display", label: "Display features", type: "all", v: (d) => { const s = d.screen || {}; return [s.vrr && "vrr", s.hdr && "hdr", s.touch && "touch"].filter(Boolean); }, lab: { vrr: "VRR", hdr: "HDR", touch: "Touchscreen" }, order: ["vrr", "hdr", "touch"] },
     { k: "weight", g: "Size & weight", label: "Weight", type: "range", v: (d) => d._w, step: 10, fmt: (x) => n0(x) + " g", none: "a weight" },
@@ -1515,7 +1515,8 @@ button.tag:hover { filter: brightness(.95); }
     if (typeof src.q === "string") f.q = src.q.slice(0, 80);
     if (src.sel && typeof src.sel === "object") Object.keys(src.sel).forEach((k) => {
       if (!hasKey(FK, k) || FK[k].type === "range" || !Array.isArray(src.sel[k])) return;
-      const fc = FK[k], ok = src.sel[k].filter((v, i, a) => typeof v === "string" && hasKey(fc.valid, v) && a.indexOf(v) === i);
+      /* alias: an option of an older page version reads as its option of today (panel "AMOLED" is "OLED"). */
+      const fc = FK[k], ok = src.sel[k].map((v) => (fc.alias && hasKey(fc.alias, v) ? fc.alias[v] : v)).filter((v, i, a) => typeof v === "string" && hasKey(fc.valid, v) && a.indexOf(v) === i);
       if (ok.length) f.sel[k] = ok;
     });
     if (src.rng && typeof src.rng === "object") Object.keys(src.rng).forEach((k) => {
@@ -2955,6 +2956,7 @@ button.tag:hover { filter: brightness(.95); }
         if (m && (m[1] != null || m[2] != null)) src.rng[k] = [m[1] != null ? +m[1] - e : null, m[2] != null ? +m[2] + e : null];
         return; }
       const low = Object.create(null);
+      if (fc.alias) Object.keys(fc.alias).forEach((v) => { low[v.toLowerCase()] = fc.alias[v]; });
       Object.keys(fc.valid).forEach((v) => { low[v.toLowerCase()] = v; });
       src.sel[k] = prm[k].split(",").map((x) => low[dec(x).toLowerCase()]).filter(Boolean);
     });
