@@ -321,6 +321,9 @@ a.ibtn { text-decoration: none; }
 .fbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
 .fq-box { height: 36px; background: var(--bg); border: 1px solid var(--border-strong); }
 .fq-box input { font-size: 14px; }
+/* iOS Safari zooms the page when a focused text input has a font size below 16 px,
+   and it does not zoom back. */
+@media (max-width: 759px), (pointer: coarse) { .srch-box input, .fq-box input { font-size: 16px; } }
 .fchips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
 .fchips:empty { display: none; }
 .fchip { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; max-width: 100%; min-width: 0; padding: 2px 4px 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; background: var(--bg-selected); color: var(--fg-brand); }
