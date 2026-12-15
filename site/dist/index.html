@@ -2239,7 +2239,8 @@ button.tag:hover { filter: brightness(.95); }
      storage event in every other open tab, and that tab then rebuilds its lists. */
   let saveT = 0;
   const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(() => { saveT = 0; save(); }, 200); };
-  const saveNow = () => { if (saveT) { clearTimeout(saveT); saveT = 0; save(); } };
+  /* The address is written after its own short delay. Write it at once here, or a reload reads the older address as a link. */
+  const saveNow = () => { if (saveT) { clearTimeout(saveT); saveT = 0; save(); if (PATHS && urlReady) { clearTimeout(urlT); writeUrl(false); } } };
   function scheduleApply() { if (!applyRaf) applyRaf = requestAnimationFrame(() => { applyRaf = 0; applyList(); saveSoon(); }); }
 
   /* ---------- compare ---------- */
