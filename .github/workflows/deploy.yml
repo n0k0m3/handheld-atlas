@@ -41,6 +41,13 @@ jobs:
       - name: Build site
         run: python scripts/build_site.py --pages "$RUNNER_TEMP/pub" --site-url "https://$DOMAIN"
 
+      # The build copies the page script as text. Parse it before the publish,
+      # so a syntax error stops the deploy and does not blank every page.
+      - name: Check page scripts
+        run: |
+          node --check "$RUNNER_TEMP/pub/atlas.js"
+          node --check "$RUNNER_TEMP/pub/atlas-data.js"
+
       - name: Publish to surge.sh
         env:
           SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
