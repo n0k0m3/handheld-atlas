@@ -812,6 +812,8 @@ button.tag:hover { filter: brightness(.95); }
   .rng .trk { background: CanvasText; forced-color-adjust: none; }
   .rng .fill { background: Highlight; forced-color-adjust: none; }
   .seg[aria-pressed="true"], .chip[aria-pressed="true"], .dd-item.on { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  /* forced-color-adjust is inherited, so the text inside a marked item keeps its own grey: set it. */
+  .seg[aria-pressed="true"] *, .chip[aria-pressed="true"] *, .dd-item.on * { color: HighlightText; background: none; }
   .sw { border: 1px solid CanvasText; background: Canvas; forced-color-adjust: none; }
   .sw::after { top: 1px; left: 1px; background: CanvasText; forced-color-adjust: none; }
   [aria-pressed="true"] > .sw { background: Highlight; }
