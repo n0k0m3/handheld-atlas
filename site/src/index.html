@@ -711,7 +711,10 @@ button.tag:hover { filter: brightness(.95); }
 .cmpw.scroll .hid-note { position: sticky; left: 0; width: max-content; max-width: 100vw; }
 
 /* ---------- detail ---------- */
-.dgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.dgrid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 16px; align-items: start; }
+.dgrid > .tcard { grid-column: 2; grid-row: 1; }
+.dgrid > .dcol-a { grid-column: 1; grid-row: 1 / span 2; }
+.dgrid > .dcol-b { grid-column: 2; grid-row: 2; }
 .dcol { display: grid; gap: 16px; min-width: 0; }
 .dstage { background: var(--bg-page); background-image: radial-gradient(var(--border-strong) 1px, transparent 1px); background-size: 16px 16px; padding: 32px 24px; display: flex; align-items: center; justify-content: center; min-height: 280px; border-radius: 10px 10px 0 0; }
 .dstage svg { width: 100%; max-height: 320px; overflow: visible; }
@@ -743,7 +746,9 @@ button.tag:hover { filter: brightness(.95); }
 .pm-n { font-size: 11.5px; color: var(--fg-2); margin-top: 8px; max-width: 80ch; }
 .tcard { padding: 16px; display: grid; gap: 12px; }
 .tcard .dev-b { font-size: 12px; font-weight: 600; }
-.tcard h1 { margin: 2px 0; outline: none; }
+.tcard h1 { margin: 2px 0; }
+.tcard h1:focus { outline: none; }
+.tcard h1:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .tmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .tmeta .price { font-size: 20px; font-family: var(--f-mono); }
 .dact { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -806,7 +811,8 @@ button.tag:hover { filter: brightness(.95); }
 /* ---------- narrow screens ---------- */
 @media (max-width: 1100px) { .sgrid { grid-template-columns: minmax(0, 1fr); } .scol { display: contents; } }
 @media (max-width: 960px) {
-  .dgrid { grid-template-columns: minmax(0, 1fr); }
+  .dgrid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .dgrid > .tcard, .dgrid > .dcol-a, .dgrid > .dcol-b { grid-column: auto; grid-row: auto; }
   .size-b { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 759px) {
@@ -2577,7 +2583,17 @@ button.tag:hover { filter: brightness(.95); }
     const soc = socOf(d), pm = (soc && soc.passmark) || {};
     const rank = (k) => { const vals = [...new Set(DEV.map((x) => scoreOf(x, k)).filter((x) => x != null))].sort((a, b) => b - a); const r = vals.indexOf(scoreOf(d, k)); return r < 0 ? "" : "rank " + (r + 1) + " of " + vals.length; };
     const tile = (l, v) => '<div class="tile"><div class="stat-l">' + l + '</div><div class="v">' + esc(v) + "</div></div>";
-    let h = '<div><button type="button" class="btn-t" id="dt-back" data-act="go" data-route="browse" data-back="1">' + I.back + 'Back to list</button></div><div class="dgrid"><div class="dcol">';
+    let h = '<div><button type="button" class="btn-t" id="dt-back" data-act="go" data-route="browse" data-back="1">' + I.back + 'Back to list</button></div><div class="dgrid">';
+    /* The title card is first in the page order, so a phone shows the name and the add button
+       above the drawing. On a wide screen the grid places it at the top of the right column. */
+    h += '<div class="panel tcard"><div><div class="dev-b">' + (() => { const nb = DEV.filter((x) => x.brand === d.brand).length; return nb > 1 ? flink("brands", d.brand, d.brand + ", " + nb + " devices", "dt-brandall", "dt-bl") : esc(d.brand); })() + '</div><h1 id="dt-h1" tabindex="-1">' + esc(d.model) + "</h1>" + '<div class="mute">' + esc(d.variant || socName(d.soc_id)) + "</div>" +
+      (() => { const ns = DEV.filter((x) => x.soc_id === d.soc_id).length;
+        return ns > 1 ? '<div class="tlinks">' + flink("soc", d.soc_id, plural(ns, "device") + " with " + socName(d.soc_id), "dt-soc") + "</div>" : ""; })() + "</div>" +
+      '<div class="tmeta"><span class="price">' + (d.msrp_usd != null ? "$" + n0(d.msrp_usd) + pmark(d, "dt-pm") : "Price TBA") + "</span>" + statusTag(d) + (d.release_date ? '<span class="mute sm">Released <span class="m">' + esc(d.release_date) + "</span></span>" : "") + "</div>" +
+      '<div class="dact"><button type="button" class="btn-p" id="dt-add" data-act="q" data-id="' + id + '" aria-pressed="' + q + '"' + (dis ? " disabled" : "") + ">" + (q ? I.check + "In compare" : dis ? "Compare list full" : I.plus + "Add to compare") + "</button>" +
+      '<button type="button" class="btn-o refo" id="dt-ref" data-act="ref" data-id="' + id + '" aria-pressed="' + isR + '" title="' + (isR ? "Press to clear my device" : "Every other device then shows how it differs. This is separate from the compare list.") + '">' + (isR ? I.targetOn + "My device" : I.target + "Set as my device") + "</button>" +
+      '<button type="button" class="btn-t" id="dt-cmp" data-act="go" data-route="compare">Open Compare (' + state.queue.length + ")" + I.arrow + "</button></div></div>";
+    h += '<div class="dcol dcol-a">';
     const TH = sh.h, B = TH + pad * 1.4;
     h += '<div class="panel"><div class="dstage"><svg viewBox="' + [r2(-pad), r2(-pad), r2(W + pad * 2), r2(TH + pad * 2.4)].join(" ") + '" role="img" aria-label="Outline of ' + esc(d._name) + ", " + (o.kind === "traced" ? "traced" : "spec box") + (isClam(d) ? ", drawn open" : "") + '">' +
       partsSvg(sh, "o") + scrRect(sh.screen, "scr") +
@@ -2596,19 +2612,12 @@ button.tag:hover { filter: brightness(.95); }
           '</div><div class="pm-v"><span class="m">' + (n0(v) || "—") + "</span>" + dpill(dl) + '<span class="rk" title="Rank among the chip scores in the list">' + rank(k) + "</span></div></div>";
       }).join("") + "</div>" +
       '<div class="pm-n">' + esc("Bars scale to the fastest handheld in the list." + (pm.mapping_note ? " " + pm.mapping_note : "")) + "</div></div>";
-    h += '</div><div class="dcol"><div class="panel tcard"><div><div class="dev-b">' + (() => { const nb = DEV.filter((x) => x.brand === d.brand).length; return nb > 1 ? flink("brands", d.brand, d.brand + ", " + nb + " devices", "dt-brandall", "dt-bl") : esc(d.brand); })() + '</div><h1 id="dt-h1" tabindex="-1">' + esc(d.model) + "</h1>" + '<div class="mute">' + esc(d.variant || socName(d.soc_id)) + "</div>" +
-      (() => { const ns = DEV.filter((x) => x.soc_id === d.soc_id).length;
-        return ns > 1 ? '<div class="tlinks">' + flink("soc", d.soc_id, plural(ns, "device") + " with " + socName(d.soc_id), "dt-soc") + "</div>" : ""; })() + "</div>" +
-      '<div class="tmeta"><span class="price">' + (d.msrp_usd != null ? "$" + n0(d.msrp_usd) + pmark(d, "dt-pm") : "Price TBA") + "</span>" + statusTag(d) + (d.release_date ? '<span class="mute sm">Released <span class="m">' + esc(d.release_date) + "</span></span>" : "") + "</div>" +
-      '<div class="dact"><button type="button" class="btn-p" id="dt-add" data-act="q" data-id="' + id + '" aria-pressed="' + q + '"' + (dis ? " disabled" : "") + ">" + (q ? I.check + "In compare" : dis ? "Compare list full" : I.plus + "Add to compare") + "</button>" +
-      '<button type="button" class="btn-o refo" id="dt-ref" data-act="ref" data-id="' + id + '" aria-pressed="' + isR + '" title="' + (isR ? "Press to clear my device" : "Every other device then shows how it differs. This is separate from the compare list.") + '">' + (isR ? I.targetOn + "My device" : I.target + "Set as my device") + "</button>" +
-      '<button type="button" class="btn-t" id="dt-cmp" data-act="go" data-route="compare">Open Compare (' + state.queue.length + ")" + I.arrow + "</button></div></div>";
     /* Two columns that stack on their own, so a short card leaves no hole. Cards alternate left and right in reading order.
        Where the sheet is one column (sheetOne), the cards go out as one list in reading order. */
     const G = [grp("Size & weight", grpSize(d)), grp("Compute", grpCompute(d)), grp("Storage & ports", grpStorage(d)), grp("Screen", grpScreen(d)),
       grp("Battery", grpBattery(d)), grp("Controls", grpControls(d)), grp("Other", grpOther(d))].concat(grpLists(d)).filter(Boolean)
       .map((g, i) => g.replace('<div class="panel grp"', '<div class="panel grp" style="order:' + i + '"'));
-    h += '<p class="skey"><span class="skey-d">Dotted underline</span> = the value opens its own source.</p><div class="sgrid">' + (sheetOne() ? G.join("") : '<div class="scol">' + G.filter((g, i) => i % 2 === 0).join("") + '</div><div class="scol">' + G.filter((g, i) => i % 2 === 1).join("") + "</div>") + "</div></div></div>";
+    h += '</div><div class="dcol dcol-b"><p class="skey"><span class="skey-d">Dotted underline</span> = the value opens its own source.</p><div class="sgrid">' + (sheetOne() ? G.join("") : '<div class="scol">' + G.filter((g, i) => i % 2 === 0).join("") + '</div><div class="scol">' + G.filter((g, i) => i % 2 === 1).join("") + "</div>") + "</div></div></div>";
     el.innerHTML = h;
     el.dataset.one = sheetOne() ? "1" : "";
     fitDimText();
@@ -2696,7 +2705,7 @@ button.tag:hover { filter: brightness(.95); }
   }
 
   /* ---------- routing ---------- */
-  let browseY = 0, userNav = false, lastOpener = null, popNav = false;
+  let browseY = 0, userNav = false, lastOpener = null, popNav = false, booted = false;
   /* Hash mode: #home, #browse, #compare, #<device-id>. Path mode: /, /browse, /<device-id>, and /compare with the list and its reference
      in the query (/compare?d=a,b&ref=a), so the address bar is the share link. Ids match [a-z0-9-] and need no escapes. */
   function urlFor(route, id) {
@@ -2753,7 +2762,8 @@ button.tag:hover { filter: brightness(.95); }
     writeUrl(PATHS && userNav && !popNav && !same, from);
     if (!same) window.scrollTo(0, route === "browse" ? browseY : 0);
     /* A hidden screen drops focus to body. After a user action, focus moves into the new screen: the sheet title, the compare title, or the row that opened the sheet. */
-    if (route === "detail") { const h1 = $("#dt-h1"); if (h1) h1.focus({ preventScroll: true }); }
+    /* Not at start-up: a page that opens on a sheet keeps focus at the top, like the other screens, and shows no focus ring on its title. */
+    if (route === "detail") { const h1 = $("#dt-h1"); if (h1 && booted) h1.focus({ preventScroll: true }); }
     else if (userNav && !same) {
       let tgt = route === "compare" ? $("#cmp-h1") : route === "home" ? $("#home-h1") : null;
       /* Only a return from the sheet goes back to the row that opened it; an older opener would pull the list away from where the visitor left it. */
@@ -3199,6 +3209,7 @@ button.tag:hover { filter: brightness(.95); }
   /* Path mode reads the address, after an old /#token link moves to its path. Hash mode restores the stored screen when the hash names none. */
   urlReady = true;
   if (!routeFromHash()) { if (PATHS) routeFromPath(); else go(state.route, state.detailId); }
+  booted = true;
   window.addEventListener("scroll", onScroll, { passive: true });
   $("#tblw").addEventListener("scroll", syncTblEdge, { passive: true });
   /* Web fonts change column widths, so the column-edge stop is measured again once they load. */
