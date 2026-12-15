@@ -2381,6 +2381,9 @@ button.tag:hover { filter: brightness(.95); }
 
   /* ---------- detail: sourced values ---------- */
   let drSrc = [];
+  /* A source matches its own path, a path below it and a path above it. So a row passes only
+     its own path ("ports.2"): a parent path ("ports") would also match the sources of the
+     other ports. A source for the whole list still matches through the last rule. */
   const matchSrc = (list, paths) => (list || []).filter((s) => {
     const f = String(s.field || "");
     return f !== "*" && paths.some((p) => f === p || f.startsWith(p + ".") || p.startsWith(f + "."));
@@ -2442,7 +2445,7 @@ button.tag:hover { filter: brightness(.95); }
       if (pm.g3d_mark != null) R.push(["G3D Mark", sv(n0(pm.g3d_mark), so(["passmark.g3d_mark"]), true) + (pm.g3d_samples != null ? sub(n0(pm.g3d_samples) + " samples") : "")]);
     }
     const r = d.ram || {};
-    R.push(["RAM", (r.sizes_gb || []).length ? sv(r.sizes_gb.join(" / ") + " GB", own(d, ["ram.sizes_gb", "ram"]), true) : NS]);
+    R.push(["RAM", (r.sizes_gb || []).length ? sv(r.sizes_gb.join(" / ") + " GB", own(d, ["ram.sizes_gb"]), true) : NS]);
     if (r.type || r.speed_mts) R.push(["RAM type", sv([r.type, r.speed_mts].filter(Boolean).join("-"), own(d, ["ram.type", "ram.speed_mts"]), true)]);
     R.push(["Channels", r.channels != null ? mtxt(r.channels) : NS]);
     R.push(["Soldered", ynv(r.soldered, d, "ram.soldered")]);
@@ -2451,16 +2454,16 @@ button.tag:hover { filter: brightness(.95); }
   function grpStorage(d) {
     const st = d.storage || {}, R = [], ss = slots(d);
     ss.forEach((x, i) => {
-      if (x.form_factor === "other") { R.push(["SSD slot" + (ss.length > 1 ? " " + (i + 1) : ""), x.note ? sv(x.note, own(d, ["storage.slots." + i, "storage.slots"])) : NS]); return; }
+      if (x.form_factor === "other") { R.push(["SSD slot" + (ss.length > 1 ? " " + (i + 1) : ""), x.note ? sv(x.note, own(d, ["storage.slots." + i])) : NS]); return; }
       const t = (/^\d+$/.test(x.form_factor) ? "M.2 " : "") + (SSD_LABEL[x.form_factor] || x.form_factor) + (x.pcie_gen ? " · PCIe " + x.pcie_gen + ".0" : "") + (x.lanes ? " x" + x.lanes : "");
-      R.push(["SSD slot" + (ss.length > 1 ? " " + (i + 1) : ""), sv(t, own(d, ["storage.slots." + i, "storage.slots"]), true) + sub(x.note)]);
+      R.push(["SSD slot" + (ss.length > 1 ? " " + (i + 1) : ""), sv(t, own(d, ["storage.slots." + i]), true) + sub(x.note)]);
     });
     if (!ss.length) R.push(["SSD slot", '<span class="na">None listed</span>']);
     if ((st.capacities_gb || []).length) R.push(["Factory SSD", sv(st.capacities_gb.map(capText).join(" / "), own(d, ["storage.capacities_gb"]), true)]);
     if ((st.expansion || []).length) R.push(["Card slot", sv(st.expansion.map((x) => (x === "mini-ssd-1517" ? "Mini SSD" : x)).join(", "), own(d, ["storage.expansion"]))]);
     (d.ports || []).forEach((p, i) => {
       const bits = [p.speed_gbps ? p.speed_gbps + " Gbps" : null, p.dp_alt ? "DP Alt" : null, p.pd_in_w ? "PD in " + p.pd_in_w + " W" : null, p.location].filter(Boolean).join(" · ");
-      const ps = own(d, ["ports." + i, "ports"]);
+      const ps = own(d, ["ports." + i]);
       if (bits) R.push([portLab2(p), sv(bits, ps, true) + sub(p.note)]);
       else if (p.kind === "other") R.push([portLab2(p), p.note ? sv(p.note, ps) : "Other port"]);
       else R.push([portLab2(p), p.note ? sv(p.note, ps) : '<span class="na">No detail</span>']);
@@ -2511,8 +2514,8 @@ button.tag:hover { filter: brightness(.95); }
       ["Released", d.release_date ? sv(d.release_date, own(d, ["release_date"]), true) : NS],
       ["Launch price", d.msrp_usd != null ? sv("$" + NF.format(d.msrp_usd), own(d, ["msrp_usd"]), true) + pmark(d, "dt-pm2") + sub(priceTip(d)) + sub("Base configuration of this variant") : NS],
       ["OS", (d.os || []).length ? sv(d.os.join(", "), own(d, ["os"])) : NS],
-      ["Wi-Fi", w.wifi ? sv(w.wifi, own(d, ["wireless.wifi", "wireless"])) : NS],
-      ["Bluetooth", w.bt ? sv(w.bt, own(d, ["wireless.bt", "wireless"]), true) : NS],
+      ["Wi-Fi", w.wifi ? sv(w.wifi, own(d, ["wireless.wifi"])) : NS],
+      ["Bluetooth", w.bt ? sv(w.bt, own(d, ["wireless.bt"]), true) : NS],
       ["Cooling", d.cooling ? sv(d.cooling, own(d, ["cooling"])) : NS],
       ["Fingerprint", ynv(d.fingerprint, d, "fingerprint")]
     ]) + gnote(d.notes);
