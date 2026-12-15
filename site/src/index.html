@@ -2411,30 +2411,32 @@ button.tag:hover { filter: brightness(.95); }
     const hint = hasRef ? ""
       : ref ? "Your device (" + esc(ref._short) + ") is not in this list, so deltas compare against the first column. Press “Set as my device” on a column to change it."
       : "No device is set as yours, so no deltas. Press “Set as my device” on a column to compare the others against it.";
-    let h = '<section class="panel cmpw' + (scroll ? " scroll" : "") + '"><div style="min-width:' + minW + '"><p class="cmp-cap">' + (hint ? "<span>" + hint + "</span>" : "") +
+    let h = '<section class="panel cmpw' + (scroll ? " scroll" : "") + '"><div role="table" aria-label="' + esc("Comparison of " + plural(n, "device")) + '" style="min-width:' + minW + '"><p class="cmp-cap" role="caption">' + (hint ? "<span>" + hint + "</span>" : "") +
       (cref ? VKEY : "") + "</p>";
-    h += '<div class="cgrid hd" style="grid-template-columns:' + gcols + '"><div class="cmp-hint"><button type="button" class="tog" id="hide-same" data-act="hide-same" aria-pressed="' + state.hideSame + '"><span class="sw"></span>Differences only' + (state.hideSame && hidden ? '<span class="tog-n">' + plural(hidden, "identical row") + " hidden</span>" : "") + "</button></div>";
+    /* The grid is built from divs for the layout. The ARIA roles give it the rows, the column headers (one per device)
+       and the row headers (one per label) of a table, so a screen reader names the device and the row of each value. */
+    h += '<div class="cgrid hd" role="row" style="grid-template-columns:' + gcols + '"><div class="cmp-hint" role="columnheader"><button type="button" class="tog" id="hide-same" data-act="hide-same" aria-pressed="' + state.hideSame + '"><span class="sw"></span>Differences only' + (state.hideSame && hidden ? '<span class="tog-n">' + plural(hidden, "identical row") + " hidden</span>" : "") + "</button></div>";
     h += cols.map((d, i) => {
       const isR = d === cref, id = esc(d.id);
-      return '<div class="ccol s' + (i + 1) + (isR ? " ref" : "") + '" id="ccol-' + id + '" data-act="setref" data-id="' + id + '">' +
+      return '<div class="ccol s' + (i + 1) + (isR ? " ref" : "") + '" id="ccol-' + id + '" role="columnheader" aria-label="' + esc(d._name) + '" data-act="setref" data-id="' + id + '">' +
         '<div class="ccol-t"><span class="dev-b"><svg class="csw" viewBox="0 0 20 10" width="18" height="9" aria-hidden="true"><line x1="0" y1="5" x2="20" y2="5" style="stroke:var(--c);stroke-width:2.5;stroke-dasharray:' + DASH[i] + '"/></svg>' + flink("brands", d.brand, d.brand, "cbr-" + id) + '</span><button type="button" class="xbtn" id="crm-' + id + '" data-act="rm" data-id="' + id + '" title="Remove" aria-label="Remove ' + esc(d._name) + '">' + I.x + "</button></div>" +
         '<a class="ccol-n" id="copen2-' + id + '" href="' + esc(urlFor("detail", d.id)) + '" data-act="open" data-id="' + id + '">' + esc(d.model) + "</a>" + '<div class="dev-v">' + esc(d.variant || socName(d.soc_id)) + "</div>" +
         '<div class="ccol-f"><span class="price">' + priceTxt(d) + pmark(d, "cpm-" + id) + '</span><button type="button" class="tag' + (isR ? " ref" : " off") + '" id="cref2-' + id + '" data-act="setref" data-id="' + id + '" aria-pressed="' + (isR && hasRef) + '" aria-label="' + (isR && hasRef ? "Clear my device, " + esc(d._name) : "Set " + esc(d._name) + " as my device") + '">' + (isR ? (hasRef ? I.targetOn + "My device" : "Baseline") : I.target + "Set as my device") + "</button></div></div>";
     }).join("");
-    if (slot) h += '<div class="cslot"><span class="lbl">Add a device</span><div class="srch-box">' + I.plus + '<label class="sr" for="sq">Add a device</label><input id="sq" type="search" placeholder="Type a name…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sq-dd"></div><div class="dd" id="sq-dd" role="listbox" aria-label="Devices to add" hidden></div></div>';
+    if (slot) h += '<div class="cslot" role="cell"><span class="lbl">Add a device</span><div class="srch-box">' + I.plus + '<label class="sr" for="sq">Add a device</label><input id="sq" type="search" placeholder="Type a name…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sq-dd"></div><div class="dd" id="sq-dd" role="listbox" aria-label="Devices to add" hidden></div></div>';
     h += "</div>";
     secs.forEach((sec) => {
-      h += '<div class="csec"><span>' + esc(sec.name) + "</span></div>";
+      h += '<div class="csec" role="row"><span role="rowheader" aria-colspan="' + (ncol + 1) + '">' + esc(sec.name) + "</span></div>";
       sec.rows.forEach((row) => {
-        h += '<div class="cgrid' + (!state.hideSame && row.diff && n > 1 ? " diff" : "") + '" style="grid-template-columns:' + gcols + '"><div class="clbl">' + esc(row.label) + "</div>";
+        h += '<div class="cgrid' + (!state.hideSame && row.diff && n > 1 ? " diff" : "") + '" role="row" style="grid-template-columns:' + gcols + '"><div class="clbl" role="rowheader">' + esc(row.label) + "</div>";
         row.cells.forEach((c) => {
-          h += '<div class="ccell' + (c.isR ? " ref" : "") + '"><div class="v"><span class="ct' + (c.mono ? " m" : "") + (c.best ? " b" : "") + '">' + esc(c.text).replace(/\u200b/g, "<wbr>") + c.mark + "</span>" + dpill(c.dl) + (c.best ? '<span class="best">★ Best</span>' : "") + "</div></div>";
+          h += '<div class="ccell' + (c.isR ? " ref" : "") + '" role="cell"><div class="v"><span class="ct' + (c.mono ? " m" : "") + (c.best ? " b" : "") + '">' + esc(c.text).replace(/\u200b/g, "<wbr>") + c.mark + "</span>" + dpill(c.dl) + (c.best ? '<span class="best">★ Best</span>' : "") + "</div></div>";
         });
-        if (slot) h += '<div class="ccell slot"></div>';
+        if (slot) h += '<div class="ccell slot" role="cell"></div>';
         h += "</div>";
       });
     });
-    if (state.hideSame && hidden > 0) h += '<div class="hid-note">' + plural(hidden, "identical row") + ' hidden. <button type="button" class="btn-t" id="show-rows" data-act="hide-same">Show all rows</button></div>';
+    if (state.hideSame && hidden > 0) h += '<div class="hid-note" role="row"><span role="cell" aria-colspan="' + (ncol + 1) + '">' + plural(hidden, "identical row") + ' hidden. <button type="button" class="btn-t" id="show-rows" data-act="hide-same">Show all rows</button></span></div>';
     return h + "</div></section>";
   }
 
