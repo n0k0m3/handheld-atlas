@@ -255,7 +255,8 @@ a.ibtn { text-decoration: none; }
 
 .hl-h > span:last-child { text-align: center; }
 .hadd:disabled { opacity: .45; cursor: default; }
-@media (max-width: 980px) { .hcols { grid-template-columns: minmax(0, 1fr); } }
+/* Two columns leave the Latest releases name column under 150 px below 1200 px. */
+@media (max-width: 1199px) { .hcols { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) {
   .hl-r { grid-template-columns: repeat(3, minmax(0, 1fr)) 32px; row-gap: 6px; }
   .hl-d { display: none; }
