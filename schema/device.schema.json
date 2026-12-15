@@ -118,7 +118,7 @@
       "additionalProperties": false,
       "properties": {
         "size_in": { "type": ["number", "null"] },
-        "panel": { "enum": ["IPS", "LTPS", "OLED", "AMOLED", "VA", "TN", null] },
+        "panel": { "enum": ["IPS", "LTPS", "OLED", "AMOLED", "VA", "TN", null], "description": "The vendor's word for the panel. It mixes two things: AMOLED is an OLED, and LTPS is a backplane of an LCD, not an LCD mode. The site prints the word and filters by technology: OLED (OLED, AMOLED) or LCD (IPS, LTPS, VA, TN)." },
         "res_w": { "type": ["integer", "null"] },
         "res_h": { "type": ["integer", "null"] },
         "refresh_hz": { "type": ["integer", "null"], "description": "Maximum refresh rate" },

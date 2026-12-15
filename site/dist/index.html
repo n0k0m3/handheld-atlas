@@ -1338,6 +1338,7 @@ button.tag:hover { filter: brightness(.95); }
     if (ks.some((k) => /^USB-A/.test(k))) f.push("usba"); if (ks.includes("3.5mm")) f.push("jack"); if (ks.includes("DC")) f.push("dc"); if (ks.includes("XG Mobile")) f.push("xg");
     return f;
   };
+  const PANEL_TECH = { OLED: "OLED", AMOLED: "OLED", IPS: "LCD", LTPS: "LCD", VA: "LCD", TN: "LCD" };
   const SSD_F = { "2230": "M.2 2230", "2242": "M.2 2242", "2280": "M.2 2280", "mini-ssd-1517": "Mini SSD", emmc: "eMMC", other: "Not stated", none: "None" };
   const CARD_F = { microSD: "microSD", SD: "SD", "mini-ssd-1517": "Mini SSD", none: "None" };
   /* One definition per facet. multi: a device matches when it has any selected value. all: every selected flag is required. range: a minimum and a maximum. */
@@ -1367,7 +1368,8 @@ button.tag:hover { filter: brightness(.95); }
     { k: "card", g: "Memory & storage", label: "Card slot", type: "multi", v: (d) => { const e = (d.storage || {}).expansion || []; return e.length ? e.map((x) => (hasKey(CARD_F, x) ? x : "unknown")) : ["unknown"]; }, lab: CARD_F, order: ["microSD", "SD", "mini-ssd-1517", "none"] },
     { k: "size", g: "Display", label: "Screen size", type: "range", v: (d) => (d.screen || {}).size_in, step: 0.1, fmt: (x) => x + "″", none: "a screen size" },
     { k: "res", g: "Display", label: "Resolution", type: "multi", v: (d) => { const s = d.screen || {}; return [s.res_w && s.res_h ? s.res_w + "×" + s.res_h : "unknown"]; }, order: (a, b) => a.split("×").reduce((m, x) => m * x, 1) - b.split("×").reduce((m, x) => m * x, 1) },
-    { k: "panel", g: "Display", label: "Panel", type: "multi", v: (d) => [unk((d.screen || {}).panel)], order: "alpha" },
+    /* screen.panel holds the vendor's word. AMOLED is an OLED, and LTPS is a backplane of an LCD, so the filter goes by technology. */
+    { k: "panel", g: "Display", label: "Panel", type: "multi", v: (d) => { const p = (d.screen || {}).panel; return [p == null || p === "" ? "unknown" : hasKey(PANEL_TECH, p) ? PANEL_TECH[p] : String(p)]; }, order: ["OLED", "LCD"] },
     { k: "hz", g: "Display", label: "Refresh rate", type: "range", v: (d) => (d.screen || {}).refresh_hz, step: 5, fmt: (x) => x + " Hz", none: "a refresh rate" },
     { k: "disp", g: "Display", label: "Display features", type: "all", v: (d) => { const s = d.screen || {}; return [s.vrr && "vrr", s.hdr && "hdr", s.touch && "touch"].filter(Boolean); }, lab: { vrr: "VRR", hdr: "HDR", touch: "Touchscreen" }, order: ["vrr", "hdr", "touch"] },
     { k: "weight", g: "Size & weight", label: "Weight", type: "range", v: (d) => d._w, step: 10, fmt: (x) => n0(x) + " g", none: "a weight" },
