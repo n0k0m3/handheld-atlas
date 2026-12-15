@@ -1047,6 +1047,8 @@ button.tag:hover { filter: brightness(.95); }
   const tdpText = (s) => { const t = (s || {}).tdp_w; return t && (t.min != null || t.max != null) ? (t.min != null ? t.min : "?") + "–" + (t.max != null ? t.max : "?") + " W" : null; };
   const capText = (c) => (c >= 1024 ? c / 1024 + " TB" : c + " GB");
 
+  /* An empty port list means that no source states the ports. It is not a device with no port. */
+  const noPorts = (d) => !(d.ports || []).length;
   DEV.forEach((d) => {
     const ks = (d.ports || []).map((p) => p.kind);
     d._tb = ks.includes("TB4") || ks.includes("TB5");
@@ -1070,7 +1072,7 @@ button.tag:hover { filter: brightness(.95); }
   const A_ORDER = ["USB-A 3.2 Gen2", "USB-A 3.2 Gen1", "USB-A unspecified", "USB-A 2.0"];
   function portName(p) {
     /* A USB4 speed shows only when the data stores one. */
-    if (p.kind === "USB4" || p.kind === "USB4v2") return p.kind + (p.speed_gbps ? " " + p.speed_gbps + " G" : "");
+    if (p.kind === "USB4" || p.kind === "USB4v2") return p.kind + (p.speed_gbps ? " " + p.speed_gbps + " Gbps" : "");
     if (p.kind === "USB-C unspecified") return "USB-C";
     if (p.kind === "USB-A unspecified") return "USB-A";
     if (p.kind === "DC") return "DC in";
@@ -1081,14 +1083,23 @@ button.tag:hover { filter: brightness(.95); }
   const PORT_WORD = { "3.5mm": "3.5 mm jack", "mini-ssd-1517": "Mini SSD slot", microSD: "microSD slot", SD: "SD slot", pogo: "Pogo pins", HDMI: "HDMI", DP: "DisplayPort" };
   const portLab2 = (p) => (p.count > 1 ? p.count + "× " : "") + (PORT_WORD[p.kind] || portName(p));
   const byOrder = (o) => (a, b) => o.indexOf(a.kind) - o.indexOf(b.kind);
-  function portWords(d) {
+  /* The headline ports: each fast port, else the best USB-C entry, else the best USB-A entry. */
+  function portTop(d) {
     const ps = d.ports || [];
     const fast = ps.filter((p) => FAST.includes(p.kind)).sort(byOrder(FAST));
-    if (fast.length) return fast.map(portLab).join(" · ");
+    if (fast.length) return fast;
     const c = ps.filter((p) => C_ORDER.includes(p.kind)).sort(byOrder(C_ORDER));
-    if (c.length) return portLab(c[0]);
+    if (c.length) return [c[0]];
     const a = ps.filter((p) => A_ORDER.includes(p.kind)).sort(byOrder(A_ORDER));
-    return a.length ? portLab(a[0]) : null;
+    return a.length ? [a[0]] : [];
+  }
+  const portWords = (d) => portTop(d).map(portLab).join(" · ") || null;
+  /* Every port that the headline leaves out. The card slots have their own row. */
+  const CARD_KINDS = ["microSD", "SD", "mini-ssd-1517"];
+  function portRest(d) {
+    if (noPorts(d)) return null;
+    const top = portTop(d);
+    return d.ports.filter((p) => !top.includes(p) && !CARD_KINDS.includes(p.kind)).map(portLab2).join(", ") || "None listed";
   }
   function portScore(d) {
     let s = 0;
@@ -1193,7 +1204,7 @@ button.tag:hover { filter: brightness(.95); }
     { k: "battery", g: "Battery", label: "Battery", v: (d) => (d.battery || {}).wh, t: (d) => ((d.battery || {}).wh != null ? d.battery.wh + " Wh" : "—"), sub: (d) => (ext(d) ? "external pack" : ""), num: true },
     { k: "stick", g: "Controls", label: "Sticks", v: (d) => KLABEL[ctl(d).stick_type] || null, t: (d) => KLABEL[ctl(d).stick_type] || "—", text: true },
     { k: "trig", g: "Controls", label: "Triggers", v: (d) => KLABEL[ctl(d).trigger_type] || null, t: (d) => KLABEL[ctl(d).trigger_type] || "—", text: true },
-    { k: "ports", g: "Ports", label: "Ports", v: (d) => portScore(d), t: (d) => portWords(d) || "—", text: true, wrap: true }
+    { k: "ports", g: "Ports", label: "Fastest port", v: (d) => portScore(d), t: (d) => portWords(d) || "—", text: true, wrap: true }
   ];
   const COL = Object.create(null); COLS.forEach((c) => { COL[c.k] = c; });
   const GROUPS = ["Price", "Size", "Performance", "Display", "Memory", "Battery", "Controls", "Ports"];
@@ -1248,9 +1259,10 @@ button.tag:hover { filter: brightness(.95); }
       ["Rear buttons", (d) => (ctl(d).rear_buttons != null ? String(ctl(d).rear_buttons) : "—"), (d) => (ctl(d).rear_buttons != null ? ctl(d).rear_buttons : null), "high"],
       ["Gyro", (d) => yn(ctl(d).gyro) || "—"]]],
     ["Connectivity", [
-      ["Ports", (d) => portWords(d) || "—"],
-      ["USB4 / Thunderbolt", (d) => (d._g40 ? "Yes" : "No")],
-      ["OCuLink", (d) => (d._ocu ? "Yes" : "No")],
+      ["Fastest port", (d) => portWords(d) || "—"],
+      ["Other ports", (d) => portRest(d) || "—"],
+      ["USB4 / Thunderbolt", (d) => (noPorts(d) ? "—" : d._g40 ? "Yes" : "No")],
+      ["OCuLink", (d) => (noPorts(d) ? "—" : d._ocu ? "Yes" : "No")],
       ["Wi-Fi", (d) => (d.wireless || {}).wifi || "—"]]],
     ["Software", [["OS", (d) => (d.os || []).join(", ") || "—"]]]
   ];
@@ -1293,7 +1305,7 @@ button.tag:hover { filter: brightness(.95); }
     { k: "ssd", g: "Memory & storage", label: "SSD slot", type: "multi", v: (d) => { const s = slots(d); return s.length ? s.map((x) => x.form_factor || "other") : ["none"]; }, lab: SSD_F, order: ["2230", "2242", "2280", "mini-ssd-1517", "emmc", "other", "none"] },
     { k: "pcie", g: "Memory & storage", label: "SSD interface", type: "multi", v: (d) => { const s = slots(d).map((x) => (x.pcie_gen ? "PCIe " + x.pcie_gen + ".0" : "unknown")); return s.length ? s : ["unknown"]; }, order: "alpha" },
     { k: "cap", g: "Memory & storage", label: "Factory storage", type: "multi", v: (d) => ((d.storage || {}).capacities_gb || []).map(String), lab: (x) => capText(+x), order: "num" },
-    { k: "card", g: "Memory & storage", label: "Card slot", type: "multi", v: (d) => { const e = (d.storage || {}).expansion || []; return e.length ? e.map((x) => (hasKey(CARD_F, x) ? x : "none")) : ["none"]; }, lab: CARD_F, order: ["microSD", "SD", "mini-ssd-1517", "none"] },
+    { k: "card", g: "Memory & storage", label: "Card slot", type: "multi", v: (d) => { const e = (d.storage || {}).expansion || []; return e.length ? e.map((x) => (hasKey(CARD_F, x) ? x : "unknown")) : ["unknown"]; }, lab: CARD_F, order: ["microSD", "SD", "mini-ssd-1517", "none"] },
     { k: "size", g: "Display", label: "Screen size", type: "range", v: (d) => (d.screen || {}).size_in, step: 0.1, fmt: (x) => x + "″", none: "a screen size" },
     { k: "res", g: "Display", label: "Resolution", type: "multi", v: (d) => { const s = d.screen || {}; return [s.res_w && s.res_h ? s.res_w + "×" + s.res_h : "unknown"]; }, order: (a, b) => a.split("×").reduce((m, x) => m * x, 1) - b.split("×").reduce((m, x) => m * x, 1) },
     { k: "panel", g: "Display", label: "Panel", type: "multi", v: (d) => [unk((d.screen || {}).panel)], order: "alpha" },
@@ -1313,7 +1325,7 @@ button.tag:hover { filter: brightness(.95); }
     { k: "ctlf", g: "Controls", label: "Control features", type: "all", v: (d) => { const c = ctl(d); return [c.gyro && "gyro", c.haptics && "haptics", c.trigger_lock && "tlock", c.keyboard && "keyboard", c.detachable_controllers && "detach"].filter(Boolean); },
       lab: { gyro: "Gyro", haptics: "Haptics", tlock: "Trigger lock", keyboard: "Keyboard", detach: "Detachable controllers" }, order: ["gyro", "haptics", "tlock", "keyboard", "detach"] },
     { k: "ports", g: "Connectivity", label: "Ports", type: "all", v: portFlags, lab: { usb4: "USB4 / Thunderbolt", ocu: "OCuLink", video: "HDMI or DisplayPort", usba: "USB-A", jack: "3.5 mm jack", dc: "DC barrel input", xg: "ASUS XG Mobile" }, order: ["usb4", "ocu", "video", "usba", "jack", "dc", "xg"] },
-    { k: "usbc", g: "Connectivity", label: "USB-C ports", type: "range", v: (d) => (d.ports || []).filter((p) => USBC.includes(p.kind)).reduce((m, p) => m + (p.count || 1), 0), step: 1, fmt: (x) => x + " USB-C", none: "a port count" },
+    { k: "usbc", g: "Connectivity", label: "USB-C ports", type: "range", v: (d) => (noPorts(d) ? null : d.ports.filter((p) => USBC.includes(p.kind)).reduce((m, p) => m + (p.count || 1), 0)), step: 1, fmt: (x) => x + " USB-C", none: "a port count" },
     { k: "wifi", g: "Connectivity", label: "Wi-Fi", type: "multi", v: (d) => [unk((d.wireless || {}).wifi)], order: ["Wi-Fi 7", "Wi-Fi 6E", "Wi-Fi 6", "Wi-Fi 5"] },
     { k: "bt", g: "Connectivity", label: "Bluetooth", type: "multi", v: (d) => [unk((d.wireless || {}).bt)], lab: (x) => "Bluetooth " + x, order: "desc" },
     { k: "extra", g: "Connectivity", label: "Other features", type: "all", v: (d) => [d.fingerprint && "fp", (d.battery || {}).removable && "rmbat"].filter(Boolean), lab: { fp: "Fingerprint reader", rmbat: "Removable battery" }, order: ["fp", "rmbat"] }
