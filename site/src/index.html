@@ -1419,6 +1419,9 @@ button.tag:hover { filter: brightness(.95); }
   const nearest = (arr, v) => arr.reduce((b, x) => (Math.abs(x - v) < Math.abs(b - v) ? x : b), arr[0]);
   const toU = (fc, v) => (fc.vals ? fc.vals.indexOf(nearest(fc.vals, v)) : v);
   const fromU = (fc, u) => (fc.vals ? fc.vals[clamp(Math.round(u), 0, fc.vals.length - 1)] : u);
+  /* A stored range is [low, high]. An end that the user did not set is null ("no limit"), so a range
+     such as "at least $1,000" stays open when new data moves the bounds. rg() gives both ends as numbers. */
+  const rg = (fc, r) => [r && r[0] != null ? r[0] : fc.min, r && r[1] != null ? r[1] : fc.max];
   const fLo = (fc, v) => (fc.edge ? String(Math.ceil(v)) : fc.fmt(v));
   const fHi = (fc, v) => (fc.edge ? String(Math.floor(v)) : fc.fmt(v));
 
@@ -1493,12 +1496,16 @@ button.tag:hover { filter: brightness(.95); }
     if (src.rng && typeof src.rng === "object") Object.keys(src.rng).forEach((k) => {
       if (!hasKey(FK, k) || FK[k].type !== "range") return;
       const fc = FK[k], r = src.rng[k];
-      if (!Array.isArray(r) || typeof r[0] !== "number" || typeof r[1] !== "number" || !isFinite(r[0]) || !isFinite(r[1])) return;
-      let a = clamp(r[0], fc.min, fc.max), b = clamp(r[1], fc.min, fc.max);
-      if (a > b) { const x = a; a = b; b = x; }
-      if (fc.vals) { a = nearest(fc.vals, a); b = nearest(fc.vals, b); }
-      if (fc.edge) { a = fc.min + Math.round(a - fc.min); b = fc.min + Math.round(b - fc.min); if (b - a < 1) return; }
-      if (a > fc.min || b < fc.max) f.rng[k] = [a, b];
+      const end = (x) => x == null || (typeof x === "number" && isFinite(x));
+      if (!Array.isArray(r) || !end(r[0]) || !end(r[1])) return;
+      /* An end at or past today's bound is an open end. That also reads the older two-sided form, which stored the bound of its day. */
+      let a = r[0] != null && r[0] > fc.min ? Math.min(r[0], fc.max) : null, b = r[1] != null && r[1] < fc.max ? Math.max(r[1], fc.min) : null;
+      if (a != null && b != null && a > b) { const x = a; a = b; b = x; }
+      if (fc.vals) { if (a != null) a = nearest(fc.vals, a); if (b != null) b = nearest(fc.vals, b); }
+      if (fc.edge) { if (a != null) a = fc.min + Math.round(a - fc.min); if (b != null) b = fc.min + Math.round(b - fc.min); if (a != null && b != null && b - a < 1) return; }
+      if (a != null && a <= fc.min) a = null;
+      if (b != null && b >= fc.max) b = null;
+      if (a != null || b != null) f.rng[k] = [a, b];
     });
     if (src.xu && typeof src.xu === "object") Object.keys(src.xu).forEach((k) => { if (hasKey(FK, k) && FK[k].unk && src.xu[k] === true) f.xu[k] = true; });
     return f;
@@ -1508,8 +1515,8 @@ button.tag:hover { filter: brightness(.95); }
     if (!o || typeof o !== "object") return f;
     ["brands", "status", "sticks"].forEach((k) => { if (Array.isArray(o[k])) f.sel[k] = o[k]; });
     if (o.usb4 === true) f.sel.ports = ["usb4"];
-    if (typeof o.maxPrice === "number") f.rng.price = [FK.price.min, o.maxPrice];
-    if (typeof o.maxWeight === "number") f.rng.weight = [FK.weight.min, o.maxWeight];
+    if (typeof o.maxPrice === "number") f.rng.price = [null, o.maxPrice];
+    if (typeof o.maxWeight === "number") f.rng.weight = [null, o.maxWeight];
     return f;
   }
   function save() {
@@ -1826,12 +1833,12 @@ button.tag:hover { filter: brightness(.95); }
     $("#tf-toggle").setAttribute("aria-expanded", String(topOpen));
     $("#topf-b").hidden = !topOpen;
   }
-  function rangeText(fc, r) {
-    const a = r[0] > fc.min, b = r[1] < fc.max, lo = fLo(fc, r[0]), hi = fHi(fc, r[1]);
+  function rangeText(fc, r0) {
+    const r = rg(fc, r0), a = r[0] > fc.min, b = r[1] < fc.max, lo = fLo(fc, r[0]), hi = fHi(fc, r[1]);
     return lo === hi ? lo : a && b ? lo + " – " + hi : a ? "≥ " + lo : "≤ " + hi;
   }
   function syncRange(fc) {
-    const on = state.f.rng[fc.k], r = on || [fc.min, fc.max], lo = document.getElementById("f-" + fc.k + "-lo"), hi = document.getElementById("f-" + fc.k + "-hi");
+    const on = state.f.rng[fc.k], r = rg(fc, on), lo = document.getElementById("f-" + fc.k + "-lo"), hi = document.getElementById("f-" + fc.k + "-hi");
     if (!lo || !hi) return;
     const u0 = toU(fc, r[0]), u1 = toU(fc, r[1]), umin = toU(fc, fc.min), umax = toU(fc, fc.max), span = umax - umin;
     if (+lo.value !== u0) lo.value = u0;
@@ -1848,7 +1855,7 @@ button.tag:hover { filter: brightness(.95); }
   function rangeInput(t) {
     const fc = hasKey(FK, t.dataset.f) ? FK[t.dataset.f] : null;
     if (!fc) return;
-    const lo = document.getElementById("f-" + fc.k + "-lo"), hi = document.getElementById("f-" + fc.k + "-hi"), pv = state.f.rng[fc.k] || [fc.min, fc.max];
+    const lo = document.getElementById("f-" + fc.k + "-lo"), hi = document.getElementById("f-" + fc.k + "-hi"), pv = rg(fc, state.f.rng[fc.k]);
     const prev = [toU(fc, pv[0]), toU(fc, pv[1])], umin = toU(fc, fc.min), umax = toU(fc, fc.max);
     let a = rnd(+lo.value), b = rnd(+hi.value);
     /* Both thumbs on one value: the top thumb takes the drag, so the range opens toward the pointer from that value. */
@@ -1858,7 +1865,8 @@ button.tag:hover { filter: brightness(.95); }
     else if (a > b) { if (t === lo) a = b; else b = a; }
     /* Between-value stops (years) keep at least one value inside the range. */
     if (fc.edge && b - a < 1) { if (t === lo) a = b - 1; else b = a + 1; if (a < umin) { a = umin; b = a + 1; } if (b > umax) { b = umax; a = b - 1; } }
-    if (a <= umin && b >= umax) delete state.f.rng[fc.k]; else state.f.rng[fc.k] = [fromU(fc, a), fromU(fc, b)];
+    /* A thumb at the end of the track sets no limit. */
+    if (a <= umin && b >= umax) delete state.f.rng[fc.k]; else state.f.rng[fc.k] = [a <= umin ? null : fromU(fc, a), b >= umax ? null : fromU(fc, b)];
     syncRange(fc); scheduleApply();
   }
   function toggleFilterVal(key, v) {
@@ -1885,7 +1893,7 @@ button.tag:hover { filter: brightness(.95); }
       /* No value: a facet with an "include" box follows the box; the others drop out once a range is set. */
       if (noVal(fv)) return fc.unk ? !state.f.xu[fc.k] : !r;
       if (!r) return true;
-      const lo = r[0] - 1e-9, hi = r[1] + 1e-9;
+      const lo = r[0] == null ? -Infinity : r[0] - 1e-9, hi = r[1] == null ? Infinity : r[1] + 1e-9;
       return Array.isArray(fv) ? fv.some((x) => x >= lo && x <= hi) : fv >= lo && fv <= hi;
     }
     const sel = state.f.sel[fc.k];
@@ -2878,7 +2886,7 @@ button.tag:hover { filter: brightness(.95); }
     if (f.q) out.push("q=" + encQ(f.q));
     FACETS.forEach((fc) => {
       const r = f.rng[fc.k], s = f.sel[fc.k];
-      if (fc.type === "range") { if (r) out.push(fc.k + "=" + (fc.edge ? Math.ceil(r[0]) + "-" + Math.floor(r[1]) : rnd(r[0]) + "-" + rnd(r[1]))); }
+      if (fc.type === "range") { if (r) out.push(fc.k + "=" + (r[0] == null ? "" : fc.edge ? Math.ceil(r[0]) : rnd(r[0])) + "-" + (r[1] == null ? "" : fc.edge ? Math.floor(r[1]) : rnd(r[1]))); }
       else if (s && s.length) out.push(fc.k + "=" + s.map(encQ).join(","));
     });
     const known = FACETS.filter((fc) => fc.unk && f.xu[fc.k]).map((fc) => fc.k);
@@ -2898,7 +2906,10 @@ button.tag:hover { filter: brightness(.95); }
     keys.forEach((k) => {
       if (!hasKey(FK, k)) return;
       const fc = FK[k];
-      if (fc.type === "range") { const m = /^(-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)$/.exec(dec(prm[k])); if (m) src.rng[k] = fc.edge ? [+m[1] - 0.5, +m[2] + 0.5] : [+m[1], +m[2]]; return; }
+      if (fc.type === "range") { /* "1000-" is "at least 1000" and "-800" is "at most 800". */
+        const m = /^(\d+(?:\.\d+)?)?-(\d+(?:\.\d+)?)?$/.exec(dec(prm[k])), e = fc.edge ? 0.5 : 0;
+        if (m && (m[1] != null || m[2] != null)) src.rng[k] = [m[1] != null ? +m[1] - e : null, m[2] != null ? +m[2] + e : null];
+        return; }
       const low = Object.create(null);
       Object.keys(fc.valid).forEach((v) => { low[v.toLowerCase()] = v; });
       src.sel[k] = prm[k].split(",").map((x) => low[dec(x).toLowerCase()]).filter(Boolean);
