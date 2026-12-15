@@ -1665,7 +1665,8 @@ button.tag:hover { filter: brightness(.95); }
       t.forEach((x) => { if (d._nwords.some((w) => w.startsWith(x))) s += 2; else if (d._lname.includes(x)) s += 1; });
       return s;
     };
-    return DEV.filter((d) => t.every((x) => d._search.includes(x))).map((d) => [score(d), d])
+    /* The same text as the Browse quick search (name, chip, brand, variant, GPU, platform), so the two searches agree. */
+    return DEV.filter((d) => t.every((x) => d._qs.includes(x))).map((d) => [score(d), d])
       .sort((a, b) => b[0] - a[0] || a[1]._name.localeCompare(b[1]._name)).slice(0, 8).map((x) => x[1]);
   }
   /* The three search boxes (#hq, #sq, #mq) are comboboxes: focus stays in the box, aria-activedescendant names the active result.
