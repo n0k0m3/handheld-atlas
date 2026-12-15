@@ -94,6 +94,10 @@ def image_url(slug, raw_view):
     return url if isinstance(url, str) and url.startswith(("http://", "https://")) else None
 
 
+class TracerBroken(Exception):
+    """The tracer did not run to a verdict."""
+
+
 def run_tracer(img, w, h, out, slug, view, source):
     """Run the tracer in an isolated process. Return (ok, message)."""
     cmd = [
@@ -106,9 +110,14 @@ def run_tracer(img, w, h, out, slug, view, source):
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=TRACE_TIMEOUT_S, cwd=TRACER.parent)
     except subprocess.TimeoutExpired:
-        return False, f"tracer timed out after {TRACE_TIMEOUT_S} s"
+        raise TracerBroken(f"tracer timed out after {TRACE_TIMEOUT_S} s") from None
     msg = (r.stdout.strip() or r.stderr.strip()).splitlines()
-    return r.returncode == 0, (msg[-1] if msg else f"tracer exit {r.returncode}")
+    last = msg[-1] if msg else f"tracer exit {r.returncode}"
+    # The tracer prints "FAIL ..." when it rejects an image. Any other failure is a broken
+    # run (a missing module, a crash, a bad argument), not a verdict on the image.
+    if r.returncode != 0 and not last.startswith("FAIL "):
+        raise TracerBroken(last)
+    return r.returncode == 0, last
 
 
 def traced_entry(out):
@@ -225,6 +234,11 @@ def main(argv=None):
             print(f"{slug}")
             built[slug], k = build_device(path, device, args.allow_downgrade)
             kept += k
+        except TracerBroken as e:
+            # Stop at once: every later trace would fail the same way and turn into a box.
+            print(f"ERROR the tracer does not run: {e}\n"
+                  "      Run this script with `uv run`, which has the image libraries. No index was written.")
+            return 1
         except (OSError, ValueError, KeyError, TypeError) as e:
             errors += 1
             print(f"ERROR {path.relative_to(ROOT)}: {e}")
