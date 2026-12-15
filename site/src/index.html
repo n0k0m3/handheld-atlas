@@ -3231,7 +3231,8 @@ button.tag:hover { filter: brightness(.95); }
   });
 
   /* ---------- init ---------- */
-  const dataDate = String(DATA.generated || "").slice(0, 10) || "unknown";
+  /* The newest day on which a source was read. It is not the build time. */
+  const dataDate = String(DATA.data_date || "") || "unknown";
   loadState();
   applyShared();
   applyBrowseLink();
@@ -3239,13 +3240,13 @@ button.tag:hover { filter: brightness(.95); }
   $("#cnt").title = DEV.length + " devices";
   $("#cnt").textContent = DEV.length;
   $("#eyebrow").hidden = true;
-  $("#home-scope").textContent = plural(DEV.length, "device") + " and " + plural(SOCS.length, "chip") + ". Each value links to its source. Data from " + dataDate + ".";
+  $("#home-scope").textContent = plural(DEV.length, "device") + " and " + plural(SOCS.length, "chip") + ". Each value links to its source. Sources last checked " + dataDate + ".";
   /* Credit line on Home: count the traced top outlines that come from retrocatalog.com front images. */
   {
     const traced = DEV.filter((d) => ((OUT[d.id] || {}).top || {}).kind === "traced"), rc = traced.filter((d) => host(OUT[d.id].top.source) === "retrocatalog.com").length;
     $("#home-rc").textContent = rc ? " " + rc + " of the " + traced.length + " traced outlines come from its front images." : "";
   }
-  $("#site-foot").innerHTML = "<p>" + DEV.length + " devices · " + SOCS.length + " chips · data " + esc(dataDate) + ".</p><p>Sizes and weights describe the device as held, with controllers and battery pack on. A clamshell uses its closed footprint and is drawn open. Top outlines are traced from product images. Other views are boxes from the stated sizes.</p>" +
+  $("#site-foot").innerHTML = "<p>" + DEV.length + " devices · " + SOCS.length + " chips · sources last checked " + esc(dataDate) + ".</p><p>Sizes and weights describe the device as held, with controllers and battery pack on. A clamshell uses its closed footprint and is drawn open. Top outlines are traced from product images. Other views are boxes from the stated sizes.</p>" +
     '<p>Code and data are on <a href="https://github.com/n0k0m3/handheld-atlas" target="_blank" rel="noopener">GitHub</a>. To report a wrong value, <a href="https://github.com/n0k0m3/handheld-atlas/issues" target="_blank" rel="noopener">open an issue</a>.</p>';
   buildFilters();
   syncFilters();

@@ -8,7 +8,7 @@ Usage:
 Steps:
 1. Load every device and SoC JSON and every outlines/<slug>.<view>.svg.
 2. Build one data object:
-   {generated, devices[], socs[],
+   {data_date, devices[], socs[],
     outlines: {slug: {view: {kind, w, h, path, screen: {x,y,w,h}|null, source, aspect_err}}}}
    Outlines carry path data parsed from the SVG files, not raw SVG.
 3. Replace the <!--ATLAS_DATA--> marker in the template with
@@ -37,7 +37,6 @@ atlas.js and atlas-data.js (window.ATLAS_DATA), so each page stays small.
 og.png, the preview image, comes from site/static/og.png.
 """
 import argparse
-import datetime
 import hashlib
 import html
 import json
@@ -229,6 +228,18 @@ def write_pages(out_dir, site_url, head, body, data_js, devices, soc_names):
     return 4 + len(devices)
 
 
+def data_date(devices, socs):
+    """The newest day on which a source of the data was read, as YYYY-MM-DD.
+
+    The page shows this as the date of the data. The build time is not the
+    date of the data: a deploy that changes no data must not move it.
+    """
+    days = [s.get("accessed") for d in devices for s in d.get("sources") or []]
+    days += [(s.get("passmark") or {}).get("fetched") for s in socs]
+    days = [x for x in days if isinstance(x, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", x)]
+    return max(days) if days else None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pages", type=pathlib.Path, help="also write the surge.sh site (one page per screen) to this folder")
@@ -252,7 +263,7 @@ def main(argv=None):
     outlines = load_outlines([d.get("id") for d in devices if d.get("id")])
 
     data = {
-        "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "data_date": data_date(devices, socs),
         "devices": devices,
         "socs": socs,
         "outlines": outlines,
