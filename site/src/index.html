@@ -2230,7 +2230,7 @@ button.tag:hover { filter: brightness(.95); }
       '<li><span class="step-n">1</span><div><b>Queue up to eight devices.</b> Tick a table row, press <span class="demo"><span class="addb sm">' + I.plus + 'Add</span></span> on a card, or type a name in the header search or the "Add a device" slot below.</div></li>' +
       '<li><span class="step-n">2</span><div><b>Check the sizes.</b> The size panel draws the outlines at true scale, overlaid or side by side, from the front, back, top or side. The 3D tab stacks them to the stated thickness; drag to rotate. Point at a device, its legend entry or its column head to pick it out. Clamshells are drawn open.</div></li>' +
       '<li><span class="step-n">3</span><div><b>Pick your device, or none.</b> Press <span class="demo"><span class="tag">Set as my device</span></span> on a column to compare the others against it. Press <span class="demo"><span class="tag ref">My device</span></span> again to turn the deltas off.</div></li>' +
-      '<li><span class="step-n">4</span><div><b>Read the grid.</b> "Differences only" hides identical rows, and <span class="demo"><span class="best">Best</span></span> marks the best value in a row. Remove a device with the × on its column or in the size legend.</div></li>' +
+      '<li><span class="step-n">4</span><div><b>Read the grid.</b> "Differences only" hides identical rows, and <span class="demo"><span class="best">Best</span></span> marks the best value in a row. A row with a blank cell gets no Best, because the missing value may be better. Remove a device with the × on its column or in the size legend.</div></li>' +
       "</ol></details>";
   }
   const presetOn = (k) => state.rx === PRESET[k][0] && state.ry === PRESET[k][1];
@@ -2401,7 +2401,8 @@ button.tag:hover { filter: brightness(.95); }
       const texts = cols.map(t), marks = cols.map((d) => (mark ? mark(d) : "")), diff = new Set(texts.map((x, i) => x + marks[i].replace(/ id="[^"]*"/, ""))).size > 1; /* a mark's id differs per column */
       if (state.hideSame && n > 1 && !diff) { hidden++; return null; }
       const rd = (x) => Math.round(x * 10) / 10, nums = num ? cols.map(num) : [], valid = nums.filter((x) => typeof x === "number").map(rd);
-      const best = better && better !== "n" && new Set(valid).size > 1 ? (better === "low" ? Math.min(...valid) : Math.max(...valid)) : null;
+      /* Best is a statement about the whole row. A row with an unknown value names no winner: the blank device may beat it. */
+      const best = better && better !== "n" && valid.length === n && new Set(valid).size > 1 ? (better === "low" ? Math.min(...valid) : Math.max(...valid)) : null;
       return { label, diff, cells: cols.map((d, i) => {
         const isR = d === cref, dl = num && !isR && cref && !(opt.zeroIsNone && nums[i] === 0) ? delta(nums[i], num(cref), better === "low" ? true : better === "n" ? "n" : false) : null;
         return { text: texts[i], mark: marks[i], dl, best: best != null && typeof nums[i] === "number" && rd(nums[i]) === best, mono: (!!num && /\d/.test(texts[i])) || isNumText(texts[i]), isR };
