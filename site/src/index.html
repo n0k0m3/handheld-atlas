@@ -67,6 +67,9 @@ a:hover { color: var(--bg-brand); }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
 button:disabled { cursor: default; }
+/* Tab and Shift+Tab scroll the focused control into view with no page code. Without this padding
+   the browser may stop with the control under the sticky header. */
+html { scroll-padding-top: calc(var(--hdr-h) + env(safe-area-inset-top, 0px) + 8px); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
 h1 { font-weight: 800; font-size: 32px; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
