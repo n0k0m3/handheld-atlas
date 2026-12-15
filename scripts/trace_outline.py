@@ -50,6 +50,11 @@ EPS_STEP = 1.25        # Multiply epsilon by this until the path fits.
 ASPECT_TOL = 0.12      # Allowed relative aspect error before the fit to spec w x h.
 MIN_OBJECT = 0.01      # The object must cover at least 1 % of the image.
 MIN_BACKGROUND = 0.01  # Flood fill must find at least 1 % background.
+# Two more gates beside the aspect check. The limits sit well outside the 118 traced views of
+# 2026-12: their second shape is 0 (one award badge: 0.19) and their solidity is 0.91 or more.
+# A contour that touches the frame is not a gate: a trimmed render touches it on purpose.
+SECOND_MAX = 0.5       # A second shape of this share of the largest one means two devices in the image.
+SOLIDITY_MIN = 0.85    # Contour area / convex hull area. A device is close to convex; a collage is not.
 
 
 class TraceError(Exception):
@@ -107,9 +112,17 @@ def largest_contour(mask):
     contours, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     if not contours:
         raise TraceError("no contour found")
+    areas = sorted((cv2.contourArea(x) for x in contours), reverse=True)
     c = max(contours, key=cv2.contourArea)
-    if cv2.contourArea(c) < MIN_OBJECT * mask.size:
+    if areas[0] < MIN_OBJECT * mask.size:
         raise TraceError(f"largest contour covers under {MIN_OBJECT:.0%} of the image")
+    if len(areas) > 1 and areas[1] > SECOND_MAX * areas[0]:
+        raise TraceError(f"a second shape has {areas[1] / areas[0]:.0%} of the area of the largest one; "
+                         "the image shows more than one device")
+    hull = cv2.contourArea(cv2.convexHull(c))
+    if hull > 0 and areas[0] / hull < SOLIDITY_MIN:
+        raise TraceError(f"solidity {areas[0] / hull:.2f} is under {SOLIDITY_MIN}; "
+                         "the shape is not one device seen straight on")
     return c
 
 
