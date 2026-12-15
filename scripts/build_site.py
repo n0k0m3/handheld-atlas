@@ -80,13 +80,22 @@ TITLE = re.compile(r"<title\b[^>]*>.*?</title\s*>", re.S | re.I)
 DESC = re.compile(r'<meta name="description" content="([^"]*)">', re.I)
 
 
+WARNINGS = []
+
+
+def warn(msg):
+    """Print a warning and keep it: a pages build for the public site fails on any warning."""
+    WARNINGS.append(msg)
+    print(f"WARN  {msg}")
+
+
 def load_json_dir(paths):
     rows = []
     for p in paths:
         try:
             rows.append(json.loads(p.read_text()))
         except (OSError, json.JSONDecodeError) as e:
-            print(f"WARN  {p.relative_to(ROOT)}: skipped, cannot parse: {e}")
+            warn(f"{p.relative_to(ROOT)}: skipped, cannot parse: {e}")
     return rows
 
 
@@ -100,10 +109,10 @@ def load_outlines(device_ids):
             try:
                 o = parse_svg(path)
             except ValueError as e:
-                print(f"WARN  {e}")
+                warn(str(e))
                 continue
             if o["slug"] != slug or o["view"] != view:
-                print(f"WARN  {path.name}: data-device/data-view do not match the file name, skipped")
+                warn(f"{path.name}: data-device/data-view do not match the file name, skipped")
                 continue
             src = o["source"] if (o["source"] or "").startswith(("http://", "https://")) else None
             out.setdefault(slug, {})[view] = {
@@ -271,9 +280,9 @@ def main(argv=None):
     fragment = template.replace(MARKER, data_script(data))
     head, body = split_head(fragment)
     if "<title" not in head.lower():
-        print("WARN  the fragment does not start with a <title>")
+        warn("the fragment does not start with a <title>")
     if "<title" not in fragment[:TITLE_SCAN].lower():
-        print(f"WARN  <title> is not in the first {TITLE_SCAN // 1024} KB")
+        warn(f"<title> is not in the first {TITLE_SCAN // 1024} KB")
     document = f"{DOC_HEAD}{head}</head><body>{body}</body></html>\n"
 
     DIST.mkdir(parents=True, exist_ok=True)
@@ -287,6 +296,10 @@ def main(argv=None):
         size = p.stat().st_size
         flag = "  OVER 16 MB" if size > MAX_BYTES else ""
         print(f"{p.relative_to(ROOT)}: {size:,} bytes ({size / 1024:.1f} KB){flag}")
+    if args.pages and WARNINGS:
+        # A skipped data file or outline would go to the public site as a missing device or a plain box.
+        print(f"ERROR {len(WARNINGS)} warning(s): no pages were written. Fix them, then build again.")
+        return 1
     if args.pages:
         t_head, t_body = split_head(template)
         data_js = "window.ATLAS_DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"

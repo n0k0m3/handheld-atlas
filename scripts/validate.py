@@ -4,7 +4,12 @@
 Usage:
     uv run validate.py                 # every file under data/devices and data/socs
     uv run validate.py path/to/a.json  # one or more files
-    uv run validate.py --outlines      # also require outlines/<id>.top.svg per device
+    uv run validate.py --no-outlines   # skip the outline checks (a new device has no outline yet)
+
+Each device needs its three outline files (top, side, bottom). Each file must
+parse, name its own device and view, and have the size of the device data, so
+that the true-scale drawing and the printed numbers agree. After a size change
+in a device file, run build_outlines.py.
 
 Errors exit 1. Range checks and undocumented nulls are warnings only.
 """
@@ -14,11 +19,18 @@ import sys
 
 from jsonschema import Draft202012Validator
 
+sys.path.append(str(pathlib.Path(__file__).resolve().parent))
+
+from outline_svg import VIEWS, parse_svg  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCHEMA_DIR = ROOT / "schema"
 DEV_DIR = ROOT / "data" / "devices"
 SOC_DIR = ROOT / "data" / "socs"
 OUT_DIR = ROOT / "outlines"
+
+# An outline and the device data may differ by this much, in mm.
+OUTLINE_TOL_MM = 0.1
 
 # (low, high) inclusive. Outside the range is a warning, not an error.
 RANGES = {
@@ -69,6 +81,51 @@ def null_leaves(obj, prefix=""):
         yield prefix.rstrip(".")
 
 
+def outline_sizes(data, view, kind):
+    """Return the (w, h) pairs in mm that an outline of this view may have.
+
+    They mirror build_outlines.py and box_outline.py: top and bottom use the
+    handheld footprint (a traced clamshell top may use dims_mm.closed), a box
+    side is h x d, and a traced side is h x d_max when the data has one.
+    """
+    dims = data.get("dims_mm") or {}
+    hand = dims.get("handheld") or {}
+    if view == "side":
+        sizes = [(hand.get("h"), hand.get("d"))]
+        if kind == "traced" and hand.get("d_max") is not None:
+            sizes = [(hand.get("h"), hand["d_max"])]
+        return sizes
+    sizes = [(hand.get("w"), hand.get("h"))]
+    if kind == "traced" and view == "top" and dims.get("closed"):
+        sizes.append((dims["closed"].get("w"), dims["closed"].get("h")))
+    return sizes
+
+
+def check_outlines(path, data, errors):
+    slug = data.get("id")
+    for view in VIEWS:
+        f = OUT_DIR / f"{slug}.{view}.svg"
+        rel = f.relative_to(ROOT)
+        if not f.exists():
+            errors.append(f"{path}: missing {rel}; run build_outlines.py --slugs {slug}")
+            continue
+        try:
+            o = parse_svg(f)
+        except (OSError, ValueError) as e:
+            # parse_svg starts its message with the full path.
+            errors.append(f"{rel}: {str(e).split(': ', 1)[-1]}")
+            continue
+        if o["slug"] != slug or o["view"] != view:
+            errors.append(f"{rel}: data-device/data-view say {o['slug']}/{o['view']}, not {slug}/{view}")
+        if o["kind"] not in ("traced", "box"):
+            errors.append(f"{rel}: data-kind is {o['kind']!r}, not traced or box")
+        sizes = [s for s in outline_sizes(data, view, o["kind"]) if all(isinstance(x, (int, float)) for x in s)]
+        if sizes and not any(abs(o["w"] - w) <= OUTLINE_TOL_MM and abs(o["h"] - h) <= OUTLINE_TOL_MM for w, h in sizes):
+            want = " or ".join(f"{w:g} x {h:g}" for w, h in sizes)
+            errors.append(f"{rel}: outline is {o['w']:g} x {o['h']:g} mm but the device data gives {want};"
+                          f" run build_outlines.py --slugs {slug}")
+
+
 def check_device(path, data, soc_ids, want_outlines, errors, warns):
     if data.get("id") != path.stem:
         errors.append(f"{path}: id '{data.get('id')}' does not match file name '{path.stem}'")
@@ -115,9 +172,7 @@ def check_device(path, data, soc_ids, want_outlines, errors, warns):
         warns.append(f"{path}: {len(undocumented)} null field(s) without an unresolved entry: {', '.join(undocumented[:6])}{' ...' if len(undocumented) > 6 else ''}")
 
     if want_outlines:
-        top = OUT_DIR / f"{data.get('id')}.top.svg"
-        if not top.exists():
-            errors.append(f"{path}: missing {top.relative_to(ROOT)}")
+        check_outlines(path, data, errors)
 
 
 def check_soc(path, data, errors, warns):
@@ -131,7 +186,8 @@ def check_soc(path, data, errors, warns):
 
 
 def main(argv):
-    want_outlines = "--outlines" in argv
+    # --outlines was the old opt-in flag. The checks are now the default, and the flag is still accepted.
+    want_outlines = "--no-outlines" not in argv
     files = [pathlib.Path(a) for a in argv if not a.startswith("--")]
     if not files:
         files = sorted(DEV_DIR.rglob("*.json")) + sorted(SOC_DIR.glob("*.json"))

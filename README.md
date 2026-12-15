@@ -29,7 +29,7 @@ Reference site that inspired the project: https://retrocatalog.com. It lacks a l
 All commands run from `scripts/`.
 
 1. `uv sync` — install the Python environment.
-2. `uv run validate.py` — check every JSON file. Add `--outlines` to require a top outline per device.
+2. `uv run validate.py` — check every JSON file and every outline. An outline must parse and have the size of its device data, so run step 4 after a size change. Add `--no-outlines` for a new device that has no outline yet.
 3. `uv run fetch_images.py` — download renders listed in `images/manifest/*.json`.
 4. `uv run build_outlines.py` — trace or box every device, write `outlines/`. It needs the images of step 3: `images/raw/` is not in git. A box never replaces a traced outline unless you pass `--allow-downgrade`; the run keeps the traced file and exits non-zero.
 5. `uv run export_csv.py` — write `data/export/*.csv`.
