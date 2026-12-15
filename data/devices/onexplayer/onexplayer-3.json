@@ -7,6 +7,7 @@
   "announce_date": "2026-05-28",
   "release_date": "2026-08",
   "msrp_usd": 1499,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "preorder",
   "msrp_note": "The store list price was $1,699 on 2026-10-27.",
   "form_factor": "3-in-1",
@@ -153,6 +154,7 @@
   "fingerprint": true,
   "notes": "Indiegogo from 2026-06-24 ($1,399 base). Moved to the official store for pre-order on 2026-07-30 at $1,499 (24 GB/512 GB); shipping expected late August 2026. Store list price on 2026-10-27: $1,699 (sale $1,549).",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "dims_mm.tablet_only",
       "reason": "Not stated"

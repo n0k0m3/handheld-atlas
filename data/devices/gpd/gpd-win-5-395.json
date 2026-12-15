@@ -7,6 +7,7 @@
   "announce_date": null,
   "release_date": "2025-10",
   "msrp_usd": 1650,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "crowdfunding",
   "form_factor": "classic",
   "dims_mm": {
@@ -175,6 +176,7 @@
   "fingerprint": true,
   "notes": "Flagship SKU. The price shown is the Indiegogo price of the 395 / 32 GB model. LPDDR5X is soldered by design.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "announce_date",
       "reason": "official pages give a launch month only; no dated announcement sourced"

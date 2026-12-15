@@ -18,7 +18,17 @@
     "status": { "enum": ["shipped", "pre-order", "announced"] },
     "announce_date": { "$ref": "#/$defs/dateOrNull" },
     "release_date": { "$ref": "#/$defs/dateOrNull", "description": "First retail availability. Pre-order start does not count." },
-    "msrp_usd": { "type": ["number", "null"], "description": "Launch price of the base configuration of this variant. msrp_type says what kind of price it is." },
+    "msrp_usd": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "Launch price of the configuration that msrp_config names. Use the base configuration of this variant when a source prices it. msrp_type says what kind of price it is." },
+    "msrp_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ram_gb", "storage_gb"],
+      "description": "The RAM and SSD size that msrp_usd is for. Each value must be one of ram.sizes_gb or storage.capacities_gb. Null when the price source does not name it; add an unresolved entry then. Leave the object out when msrp_usd is null.",
+      "properties": {
+        "ram_gb": { "type": ["number", "null"] },
+        "storage_gb": { "type": ["number", "null"] }
+      }
+    },
     "msrp_type": { "enum": ["msrp", "crowdfunding", "preorder", "sale", "store"], "description": "Required when msrp_usd is a number; leave it out when msrp_usd is null. msrp = official retail list price, at launch or as announced. crowdfunding = Indiegogo or Kickstarter price. preorder = pre-order or pre-sale price. sale = launch sale price below the list price. store = store price read after launch, because the launch price was not found. The site marks every type except msrp." },
     "msrp_note": { "type": ["string", "null"], "description": "Short sentence for the price tooltip, for example the list price behind a crowdfunding price." },
     "form_factor": { "enum": ["classic", "clamshell", "3-in-1", "slider", "other"], "description": "classic = Deck-like one piece. clamshell = GPD Win Max. 3-in-1 = tablet with detachable controllers. slider = AYANEO Slide." },
@@ -207,8 +217,8 @@
   "allOf": [
     {
       "if": { "properties": { "msrp_usd": { "type": "number" } }, "required": ["msrp_usd"] },
-      "then": { "required": ["msrp_type"] },
-      "else": { "not": { "anyOf": [{ "required": ["msrp_type"] }, { "required": ["msrp_note"] }] } }
+      "then": { "required": ["msrp_type", "msrp_config"] },
+      "else": { "not": { "anyOf": [{ "required": ["msrp_type"] }, { "required": ["msrp_note"] }, { "required": ["msrp_config"] }] } }
     }
   ],
   "$defs": {

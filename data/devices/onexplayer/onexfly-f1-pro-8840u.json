@@ -7,6 +7,7 @@
   "announce_date": "2024-10-30",
   "release_date": null,
   "msrp_usd": 1099,
+  "msrp_config": { "ram_gb": 32, "storage_gb": null },
   "msrp_type": "store",
   "msrp_note": "Store list price on 2026-10-27.",
   "form_factor": "classic",
@@ -136,6 +137,7 @@
   "fingerprint": null,
   "notes": "OLED F1 Pro with the Ryzen 7 8840U. A Liliputing teaser (Oct 2024) showed the 8840U option; DroiX reviewed an 8840U unit by Feb 2025; Amazon lists 32 GB/2 TB. The official store re-listed a 32 GB/1 TB variant in Dec 2025. The price shown is the store list price on 2026-10-27; the launch price was not found.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the SSD size that the price is for." },
     {
       "field": "screen.vrr",
       "reason": "Not stated by the vendor"

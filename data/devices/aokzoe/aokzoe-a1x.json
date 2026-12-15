@@ -7,6 +7,7 @@
   "announce_date": null,
   "release_date": "2025-07",
   "msrp_usd": 1459,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
@@ -145,6 +146,7 @@
   "fingerprint": null,
   "notes": "Kickstarter opened 2025-04-17 (HX 370 32GB/1TB Early Bird $1059). General sale opened in June 2025 with shipping from July 16, 2025. The store compare-at price ($1459 for 32GB/1TB) matches the 'save up to 18% on MSRP' launch offer.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "announce_date",
       "reason": "teased by AOKZOE in early 2025 before the April Kickstarter; exact first-announcement date not sourced"

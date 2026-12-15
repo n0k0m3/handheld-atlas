@@ -7,6 +7,7 @@
   "announce_date": "2023-04-01",
   "release_date": null,
   "msrp_usd": 599,
+  "msrp_config": { "ram_gb": 16, "storage_gb": 512 },
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {

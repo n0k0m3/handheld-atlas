@@ -7,6 +7,7 @@
   "announce_date": null,
   "release_date": "2023-07",
   "msrp_usd": 999,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
@@ -51,6 +52,7 @@
   "fingerprint": true,
   "notes": "Only SoC option is the Ryzen 7 7840U. Retail price $999; Indiegogo early bird from $699 (16GB/512GB, black). Indiegogo campaign started 2023-05-30 with the AYANEO 2S. Release month is the planned early-July 2023 backer shipment; the actual first-shipment date was not confirmed.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     { "field": "announce_date", "reason": "exact announcement date not found in the listed sources" },
     { "field": "weight_g.handheld.measured", "reason": "no reviewer scale weight found; no NotebookCheck review exists" },
     { "field": "ram.channels", "reason": "not stated by the vendor" },

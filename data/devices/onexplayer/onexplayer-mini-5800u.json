@@ -7,6 +7,7 @@
   "announce_date": "2022-03-03",
   "release_date": "2022-03",
   "msrp_usd": 1259,
+  "msrp_config": { "ram_gb": 16, "storage_gb": null },
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
@@ -125,6 +126,7 @@
   "fingerprint": null,
   "notes": "AMD Edition of the 7-inch OneXPlayer Mini. China launch March 2022 from CNY 5,299; international shipping from April 2022 (DroiX). US price $1,259 (Liliputing, April 2022). Dimensions copied from the Intel Mini; weight not published. The 8.4-inch OneXPlayer with the 5800U is a different chassis; no row for it.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the SSD size that the price is for." },
     {
       "field": "controls.stick_type",
       "reason": "Sensor not named in any source found"

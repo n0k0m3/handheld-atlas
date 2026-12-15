@@ -7,6 +7,7 @@
   "announce_date": "2022-09-20",
   "release_date": "2022-10-30",
   "msrp_usd": 1199,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
@@ -126,6 +127,7 @@
   "fingerprint": null,
   "notes": "Pre-order price from $919 (Sept 2022); retail $1199-$1549. No microSD slot (Liliputing). The store spec page is gone; the archived store URL is a deposit page, so the spec values come from the Liliputing copy of the One Netbook spec table.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "screen.refresh_hz",
       "reason": "Not stated in the published spec table"

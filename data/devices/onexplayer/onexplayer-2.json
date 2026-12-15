@@ -7,6 +7,7 @@
   "announce_date": "2022-11",
   "release_date": "2023-03",
   "msrp_usd": 1249,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "msrp",
   "form_factor": "3-in-1",
   "dims_mm": {
@@ -157,6 +158,7 @@
   "fingerprint": null,
   "notes": "Vendor calls it 5-in-1 (handheld, tablet, laptop with optional keyboard, TV); recorded as 3-in-1 (tablet with detachable controllers). Retail list $1249 for 16GB/512GB; store pre-order $1099 (Feb 2023); Indiegogo early bird $899 (Dec 2022).",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "screen.nits_peak",
       "reason": "Not stated"

@@ -7,6 +7,7 @@
   "announce_date": "2026-06-15",
   "release_date": "2026-08",
   "msrp_usd": 2199,
+  "msrp_config": { "ram_gb": null, "storage_gb": 1024 },
   "msrp_type": "msrp",
   "form_factor": "3-in-1",
   "dims_mm": {
@@ -159,6 +160,7 @@
   "fingerprint": true,
   "notes": "Intel version of the X2 Mini Pro shell. The X2 Mini was first teased (April 2026) with a Ryzen AI Max+ 395; that design became the X2 Mini Pro (Max+ 388). US store sells 32 GB/1 TB only; the spec image also lists 24 GB at 7467 MT/s. Store price $1,999 at launch, MSRP $2,199.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM size that the price is for." },
     {
       "field": "weight_g.handheld",
       "reason": "Vendor weight label is inconsistent (see conflicts); no review measurement found"

@@ -7,6 +7,7 @@
   "announce_date": null,
   "release_date": null,
   "msrp_usd": 3499,
+  "msrp_config": { "ram_gb": 128, "storage_gb": 2048 },
   "msrp_type": "crowdfunding",
   "msrp_note": "The list price is $3,999.",
   "form_factor": "clamshell",

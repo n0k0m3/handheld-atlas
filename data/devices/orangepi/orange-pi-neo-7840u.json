@@ -7,6 +7,7 @@
   "announce_date": null,
   "release_date": null,
   "msrp_usd": 450,
+  "msrp_config": { "ram_gb": 16, "storage_gb": 512 },
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {

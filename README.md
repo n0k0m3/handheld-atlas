@@ -47,7 +47,7 @@ Parallel outline workers: run `build_outlines.py --brand <x> --index-name <n>` p
 - The device sheet shows `notes`, every `*.note`, `sources[].note`, `unresolved[].reason`, `conflicts[].chosen_reason` and the chip's `passmark.mapping_note`. Write these texts for readers. Use words and device names, not field names or device ids.
 - One row per hardware variant. Same hardware with a different OS is one row.
 - `dims_mm.handheld` and `weight_g.handheld` describe the device as held: controllers on, battery on. A clamshell stores its closed footprint; the site draws it open (deck below, lid above). When a removable battery module adds to that footprint, `dims_mm.without_battery` holds the body size: the lid takes that size and the module draws on the front edge of the deck (GPD Win Max 3).
-- `msrp_usd` is the launch price of the base configuration. `msrp_type` says what kind of price it is:
+- `msrp_usd` is the launch price of one configuration, and `msrp_config` names its RAM and SSD size. Use the base configuration when a source prices it. When the source names no configuration, the value in `msrp_config` stays `null` with an `unresolved` entry. The site marks a price that is not for the smallest configuration. `msrp_type` says what kind of price it is:
   - `msrp`: the official retail list price, at launch or as announced.
   - `crowdfunding`: an Indiegogo or Kickstarter price.
   - `preorder`: a pre-order or pre-sale price.

@@ -7,6 +7,7 @@
   "announce_date": "2024-06-02",
   "release_date": "2024-07-22",
   "msrp_usd": 799.99,
+  "msrp_config": { "ram_gb": 24, "storage_gb": null },
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
@@ -53,6 +54,7 @@
   "fingerprint": true,
   "notes": "The 1 TB (RC72LA-ALLYX.Z1X) and 2 TB (RC72LA-ALLYX.Z1X2TB) models share this hardware and this sheet. No XG Mobile connector. ASUS lists Bluetooth 5.4 and says the version may change with the OS version.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the SSD size that the price is for." },
     { "field": "ports.2", "reason": "Speed, DisplayPort Alt Mode and USB-PD input do not apply to the 3.5mm jack" },
     { "field": "ports.3", "reason": "DisplayPort Alt Mode and USB-PD input do not apply to a card reader; the vendor gives the bus standard (see microSD slot in Storage & ports), not a Gbps figure" },
     { "field": "storage.slots.0.lanes", "reason": "ASUS and reviews give PCIe 4.0 but not the lane count" },

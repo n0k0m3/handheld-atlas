@@ -88,6 +88,13 @@ def check_device(path, data, soc_ids, want_outlines, errors, warns):
         if isinstance(v, (int, float)) and not (lo <= v <= hi):
             warns.append(f"{path}: {dotted}={v} outside {lo}-{hi}")
 
+    # The price belongs to one configuration. It must be a configuration of this row.
+    cfg = data.get("msrp_config") or {}
+    for key, dotted in (("ram_gb", "ram.sizes_gb"), ("storage_gb", "storage.capacities_gb")):
+        v, options = cfg.get(key), get_path(data, dotted) or []
+        if v is not None and v not in options:
+            errors.append(f"{path}: msrp_config.{key}={v} is not in {dotted} {options}")
+
     unresolved = {u["field"] for u in data.get("unresolved", [])}
     undocumented = [
         p for p in null_leaves(data)

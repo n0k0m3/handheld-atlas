@@ -7,6 +7,7 @@
   "announce_date": null,
   "release_date": null,
   "msrp_usd": 1899,
+  "msrp_config": { "ram_gb": 32, "storage_gb": 1024 },
   "msrp_type": "store",
   "msrp_note": "Store list price on 2026-10-27. The sale price was $1,499.",
   "form_factor": "3-in-1",

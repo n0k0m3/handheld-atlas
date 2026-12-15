@@ -7,6 +7,7 @@
   "announce_date": null,
   "release_date": "2025-01-15",
   "msrp_usd": 799,
+  "msrp_config": { "ram_gb": 32, "storage_gb": null },
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
@@ -123,6 +124,7 @@
   "fingerprint": true,
   "notes": "Memory on package (Lunar Lake). MSI gave 2025-01-15 as the US shelf date; US price $799.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the SSD size that the price is for." },
     {
       "field": "announce_date",
       "reason": "announce date not confirmed by the listed sources"

@@ -7,6 +7,7 @@
   "announce_date": "2024-10-30",
   "release_date": "2024-11",
   "msrp_usd": 1339,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "preorder",
   "form_factor": "classic",
   "dims_mm": {
@@ -137,6 +138,7 @@
   "fingerprint": null,
   "notes": "Launch price came from the official store pre-sale (not crowdfunding). Same chassis for all F1 Pro SoC options.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "screen.vrr",
       "reason": "Not stated by the vendor"

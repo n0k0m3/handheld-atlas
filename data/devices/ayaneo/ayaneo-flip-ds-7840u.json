@@ -7,6 +7,7 @@
   "announce_date": "2024-01-30",
   "release_date": "2024",
   "msrp_usd": 939,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "msrp",
   "form_factor": "clamshell",
   "dims_mm": {
@@ -152,6 +153,7 @@
   "fingerprint": true,
   "notes": "Launch prices for 16GB/512GB Ryzen 7 7840U: early bird $739, Indiegogo $839, official retail $939. Launched on Indiegogo 2024-01-30. AYANEO planned shipping for mid-March 2024 (7840U) and end of April 2024 (8840U); Notebookcheck reports that first shipments came at least two months after March 2024. On 2025-02-25 AYANEO cancelled all outstanding Flip DS / KB orders (refund or exchange).",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "weight_g.handheld.measured",
       "reason": "No reviewer scale weight found (Notebookcheck and overkill.wtf list 650 g / 656 g without stating a scale)"

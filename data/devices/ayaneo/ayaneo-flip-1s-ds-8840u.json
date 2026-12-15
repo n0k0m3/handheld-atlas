@@ -7,6 +7,7 @@
   "announce_date": "2025-07-10",
   "release_date": null,
   "msrp_usd": 999,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "msrp",
   "form_factor": "clamshell",
   "dims_mm": {
@@ -133,6 +134,7 @@
   "fingerprint": true,
   "notes": "Launch price for 16GB + 1TB: early bird $799, retail $999. Pre-ordered on Indiegogo from 2025-07-10. In late December 2025 AYANEO said the 8840U supplier could not deliver for the foreseeable future and offered 8840U backers an exchange for an AYANEO 3 or a paid upgrade to the HX 370 model. No source confirms that any 8840U unit shipped. The AYANEO store lists only HX 370 configs. Status 'announced' means not shipped; the variant appears cancelled.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "release_date",
       "reason": "No 8840U unit is known to have shipped (supplier problem, late December 2025)"

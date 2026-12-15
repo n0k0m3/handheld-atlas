@@ -7,6 +7,7 @@
   "announce_date": "2025-06",
   "release_date": "2025-10-16",
   "msrp_usd": 999,
+  "msrp_config": { "ram_gb": 24, "storage_gb": 1024 },
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {

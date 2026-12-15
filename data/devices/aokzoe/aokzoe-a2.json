@@ -7,6 +7,7 @@
   "announce_date": "2023-04-05",
   "release_date": "2024",
   "msrp_usd": 999,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "store",
   "msrp_note": "Store list price on 2026-10-27. At the Indiegogo launch, the planned retail price was $959.",
   "form_factor": "classic",
@@ -136,6 +137,7 @@
   "fingerprint": null,
   "notes": "Indiegogo opened 2023-12-21 at $699 (7840U/32GB/512GB Early Bird); backers expected units in February 2024. Liliputing reported retail units at about $779 and up by May 2024. A Ryzen 7 6800U option was offered only during crowdfunding; it has no row.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "screen.refresh_hz",
       "reason": "not stated by the vendor"

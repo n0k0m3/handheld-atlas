@@ -7,6 +7,7 @@
   "announce_date": "2025-09-26",
   "release_date": "2026-01",
   "msrp_usd": 1399,
+  "msrp_config": { "ram_gb": 32, "storage_gb": 1024 },
   "msrp_type": "crowdfunding",
   "msrp_note": "The Indiegogo price rose to $1,599 on 2025-12-01.",
   "form_factor": "classic",

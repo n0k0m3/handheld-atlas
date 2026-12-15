@@ -98,6 +98,7 @@
   "variant": "Ryzen 5 5560U",
   "release_date": "2022-09",
   "msrp_usd": 699,
+  "msrp_config": { "ram_gb": 16, "storage_gb": null },
   "msrp_type": "msrp",
   "dims_mm": {
     "handheld": {
@@ -126,6 +127,7 @@
   },
   "notes": "AYANEO Air Pro (2022): thicker Air body with a 38 Wh battery, TDP 8-18 W. Launch prices (NotebookCheck 2022-05-29): 16GB/512GB $699 retail ($649 early bird); 16GB/1TB $799 retail ($749 early bird). Release month is the planned start of Pro shipments, one month after the early-August 2022 start for non-Pro models; Wikipedia lists Sept 2022.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the SSD size that the price is for." },
     {
       "field": "announce_date",
       "reason": "first announcement date not sourced; full specs and prices were published 2022-05-29"

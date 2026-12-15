@@ -7,6 +7,7 @@
   "announce_date": "2024-12-19",
   "release_date": "2025-05",
   "msrp_usd": 1319,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "sale",
   "msrp_note": "The list price is not known.",
   "form_factor": "clamshell",
@@ -158,6 +159,7 @@
   "fingerprint": true,
   "notes": "The vendor sells the G1 as a mini laptop with a removable keyboard over built-in controllers, so the form factor is clamshell. Indiegogo (Jan 2025) also offered an Intel Core Ultra 7 255H version; see the G1 (Core Ultra 7 255H) row. Store availability: May 2025.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "weight_g.handheld.measured",
       "reason": "No NotebookCheck review found; only news posts"

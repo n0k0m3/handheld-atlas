@@ -7,6 +7,7 @@
   "announce_date": null,
   "release_date": "2023-03",
   "msrp_usd": 799,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "crowdfunding",
   "form_factor": "slider",
   "dims_mm": {
@@ -145,6 +146,7 @@
   "fingerprint": true,
   "notes": "Launch Win 4. No OCuLink; a USB-A port sits where later models have OCuLink. Dock ports (HDMI, RJ45, 3x USB-A, charge-only USB-C) are not counted. The price shown is the Indiegogo price of the 16 GB base model. RAM is LPDDR5, which is soldered by design. The pre-launch spec page (2022-09) claimed Hall sticks and 570 g; the post-launch page (2023-05) lists ALPS sticks and 598 g.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "announce_date",
       "reason": "official pages give a launch month only; no dated announcement sourced"

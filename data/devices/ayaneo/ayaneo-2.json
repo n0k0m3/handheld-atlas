@@ -7,6 +7,7 @@
   "announce_date": null,
   "release_date": "2022-12",
   "msrp_usd": 1099,
+  "msrp_config": { "ram_gb": 16, "storage_gb": 512 },
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {

@@ -7,6 +7,7 @@
   "announce_date": "2024-12",
   "release_date": "2025-01",
   "msrp_usd": 1599,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "msrp",
   "form_factor": "3-in-1",
   "dims_mm": {
@@ -157,6 +158,7 @@
   "fingerprint": true,
   "notes": "Retail list $1599 for 32GB/1TB; pre-order $1399 (Dec 2024). Later SKUs have their own rows: the EVA limited edition with Core Ultra 7 255H and Thunderbolt 4 (Apr 2025) and the 2026 refresh with Ryzen AI 9 HX 470. The store page title also mentions 8840U, but no X1 Pro 8840U SKU was seen (the 8840U model is the X1 8840U row).",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "weight_g.handheld.stated",
       "reason": "No official weight with controllers"

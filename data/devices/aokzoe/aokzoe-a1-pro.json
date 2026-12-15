@@ -7,6 +7,7 @@
   "announce_date": "2023-04-05",
   "release_date": "2023-07",
   "msrp_usd": 999,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
@@ -144,6 +145,7 @@
   "fingerprint": null,
   "notes": "Indiegogo opened 2023-04-30 with Super Early Bird prices from $799 (32GB/512GB). Retail for that config was $999.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "screen.refresh_hz",
       "reason": "not stated by the vendor"

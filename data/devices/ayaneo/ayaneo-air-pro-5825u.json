@@ -99,6 +99,7 @@
   "variant": "Ryzen 7 5825U",
   "release_date": "2022-09",
   "msrp_usd": 1099,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "msrp",
   "dims_mm": {
     "handheld": {
@@ -127,6 +128,7 @@
   },
   "notes": "AYANEO Air Pro (2022): thicker Air body with a 38 Wh battery, TDP 8-18 W. Official configurations are 16GB/1TB and 32GB/2TB (Bright Silver for 32GB/2TB). Launch prices (NotebookCheck 2022-05-29): 16GB/1TB $1,099 retail ($999 early bird); 32GB/2TB $1,399 retail ($1,299 early bird). NotebookCheck also listed a 16GB/512GB 5825U at $999 retail; the official page does not list it. Release month is the planned start of Pro shipments, one month after the early-August 2022 start for non-Pro models; Wikipedia lists Sept 2022.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "announce_date",
       "reason": "first announcement date not sourced; full specs and prices were published 2022-05-29"

@@ -1037,7 +1037,7 @@ button.tag:hover { filter: brightness(.95); }
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return String(u || ""); } };
   /* Source field paths in plain words: "passmark.g3d_mark" reads "PassMark · G3D Mark". */
   const FLAB = { dims_mm: "Size", handheld: "as held", without_battery: "without battery", weight_g: "Weight", passmark: "PassMark", cpu_mark: "CPU Mark", single_thread: "Single thread",
-    g3d_mark: "G3D Mark", msrp_usd: "Launch price", soc_id: "Chip", ram: "RAM", sizes_gb: "sizes", speed_mts: "speed", screen: "Screen", size_in: "size", refresh_hz: "refresh",
+    g3d_mark: "G3D Mark", msrp_usd: "Launch price", msrp_config: "Launch price · configuration", ram_gb: "RAM", storage_gb: "SSD", soc_id: "Chip", ram: "RAM", sizes_gb: "sizes", speed_mts: "speed", screen: "Screen", size_in: "size", refresh_hz: "refresh",
     battery: "Battery", wh: "capacity", release_date: "Release date", announce_date: "Announced", d_max: "thickest point", w: "width", h: "height", d: "thickness", stated: "stated", measured: "measured",
     charge_w: "charging", dp_alt: "DisplayPort Alt Mode", pd_in_w: "PD input", speed_gbps: "speed", os: "OS", hdr: "HDR", nits_peak: "peak brightness", nits_sdr: "SDR brightness",
     vrr: "VRR", pcie_gen: "PCIe generation", bt: "Bluetooth", wifi: "Wi-Fi", lanes: "PCIe lanes", kind: "type",
@@ -1075,7 +1075,11 @@ button.tag:hover { filter: brightness(.95); }
     sale: "Launch discount price. It is lower than the list price.",
     store: "Store price read after launch. It can differ from the launch price.",
   };
-  const priceTip = (d) => (d.msrp_usd != null && hasKey(PTYPE, d.msrp_type) ? PTYPE[d.msrp_type] + (d.msrp_note ? " " + d.msrp_note : "") : "");
+  /* The configuration that the price is for: "32 GB / 1 TB". Null when the source names neither size. */
+  const cfgText = (d) => { const c = d.msrp_config || {}, p = [c.ram_gb != null ? c.ram_gb + " GB" : null, c.storage_gb != null ? capText(c.storage_gb) : null].filter(Boolean); return p.length ? p.join(" / ") : null; };
+  /* True when a known size of the priced configuration is not the smallest one of the row. */
+  const cfgNotBase = (d) => { const c = d.msrp_config || {}, r = (d.ram || {}).sizes_gb || [], s = (d.storage || {}).capacities_gb || []; return (c.ram_gb != null && r.length > 0 && c.ram_gb > Math.min(...r)) || (c.storage_gb != null && s.length > 0 && c.storage_gb > Math.min(...s)); };
+  const priceTip = (d) => (d.msrp_usd == null ? "" : [hasKey(PTYPE, d.msrp_type) ? PTYPE[d.msrp_type] + (d.msrp_note ? " " + d.msrp_note : "") : "", cfgNotBase(d) ? "The price is for " + cfgText(d) + ", not for the smallest configuration." : ""].filter(Boolean).join(" "));
   const pmark = (d, id) => { const t = priceTip(d); return t ? '<button type="button" class="pmark"' + (id ? ' id="' + id + '"' : "") + ' data-act="tip" data-tip="' + esc(t) + '" aria-label="Price note: ' + esc(t) + '">*</button>' : ""; };
   const NS = '<span class="na">Not stated</span>';
   const KLABEL = { tmr: "TMR", hall: "Hall", capacitive: "Capacitive", potentiometer: "Potentiometer", optical: "Optical", digital: "Digital", unknown: "Not stated" };
@@ -2590,7 +2594,7 @@ button.tag:hover { filter: brightness(.95); }
       ["Status", sv(STATUS[d.status] || d.status, own(d, ["status"]))],
       ["Announced", d.announce_date ? sv(d.announce_date, own(d, ["announce_date"]), true) : NS],
       ["Released", d.release_date ? sv(d.release_date, own(d, ["release_date"]), true) : NS],
-      ["Launch price", d.msrp_usd != null ? sv("$" + NF.format(d.msrp_usd), own(d, ["msrp_usd"]), true) + pmark(d, "dt-pm2") + sub(priceTip(d)) + sub("Base configuration of this variant") : NS],
+      ["Launch price", d.msrp_usd != null ? sv("$" + NF.format(d.msrp_usd), own(d, ["msrp_usd"]), true) + pmark(d, "dt-pm2") + sub(priceTip(d)) + sub(cfgNotBase(d) ? "" : cfgText(d) ? "Price for " + cfgText(d) : "The source does not name the configuration") : NS],
       ["OS", (d.os || []).length ? sv(d.os.join(", "), own(d, ["os"])) : NS],
       ["Wi-Fi", w.wifi ? sv(w.wifi, own(d, ["wireless.wifi"])) : NS],
       ["Bluetooth", w.bt ? sv(w.bt, own(d, ["wireless.bt"]), true) : NS],

@@ -7,6 +7,7 @@
   "announce_date": null,
   "release_date": "2024-12",
   "msrp_usd": 899.99,
+  "msrp_config": { "ram_gb": 32, "storage_gb": null },
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
@@ -126,6 +127,7 @@
   "fingerprint": true,
   "notes": "Memory on package (Lunar Lake). US price $899.99. MSI moved the launch to December 2024; MSI gave 2025-01-15 as the US shelf date. Colour editions on the same A2VM hardware: Polar Tempest Edition, Glacier Blue Edition (MSI spec page lists the same M.2 2230 slot; Notebookcheck CES 2026 coverage said Glacier Blue would ship with M.2 2280, which the MSI page does not confirm). A Core Ultra 7 256V / 16GB variant and a Core Ultra 5 228V prototype were reported but never sold.",
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the SSD size that the price is for." },
     {
       "field": "announce_date",
       "reason": "first-showing date (IFA 2024) not confirmed by the listed sources"

@@ -7,6 +7,7 @@
   "announce_date": "2025-11-29",
   "release_date": "2026-07",
   "msrp_usd": 2699,
+  "msrp_config": { "ram_gb": null, "storage_gb": null },
   "msrp_type": "msrp",
   "form_factor": "classic",
   "dims_mm": {
@@ -227,6 +228,7 @@
     }
   ],
   "unresolved": [
+    { "field": "msrp_config", "reason": "The price source does not name the RAM and SSD sizes that the price is for." },
     {
       "field": "dims_mm.handheld.d_max",
       "reason": "Single thickness value published"
