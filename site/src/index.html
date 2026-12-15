@@ -1544,13 +1544,20 @@ button.tag:hover { filter: brightness(.95); }
     if (typeof o.maxWeight === "number") f.rng.weight = [null, o.maxWeight];
     return f;
   }
+  /* What the tabs share: the stored state without the screen that a tab shows. A new tab on another device page
+     changes only route and detailId, and that is no reason to rebuild the other tabs. seenShared is the last
+     shared part that this tab wrote or read. */
+  const sharedPart = (text) => { try { const o = JSON.parse(text); delete o.route; delete o.detailId; return JSON.stringify(o); } catch (e) { return null; } };
+  let seenShared = null;
   function save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify({
+      const text = JSON.stringify({
         v: 4, queue: state.queue, refId: state.refId, sortK: state.sortK, sortDir: state.sortDir, f: state.f, groups: state.groups, layout: state.layout,
         hideSame: state.hideSame, sizeOpen: state.sizeOpen, sizeTab: state.sizeTab, sizeView: state.sizeView, sizeMode: state.sizeMode, rx: state.rx, ry: state.ry,
         theme: forcedTheme ? storedTheme : state.theme, route: state.route, detailId: state.detailId, prev: restoreQ
-      }));
+      });
+      localStorage.setItem(KEY, text);
+      seenShared = sharedPart(text);
     } catch (e) { /* storage unavailable */ }
     /* Every queue, reference, filter and sort change ends here, so the address stays a share link.
        A short delay folds a slider drag into one write: Safari refuses more than about 100 replaceState calls in 10 s. */
@@ -2229,7 +2236,12 @@ button.tag:hover { filter: brightness(.95); }
     renderListBar(); applyList();
   }
   let applyRaf = 0;
-  function scheduleApply() { if (!applyRaf) applyRaf = requestAnimationFrame(() => { applyRaf = 0; applyList(); save(); }); }
+  /* The list follows a slider drag or typing on each frame. The save waits for a short pause: each save is a
+     storage event in every other open tab, and that tab then rebuilds its lists. */
+  let saveT = 0;
+  const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(() => { saveT = 0; save(); }, 200); };
+  const saveNow = () => { if (saveT) { clearTimeout(saveT); saveT = 0; save(); } };
+  function scheduleApply() { if (!applyRaf) applyRaf = requestAnimationFrame(() => { applyRaf = 0; applyList(); saveSoon(); }); }
 
   /* ---------- compare ---------- */
   let lastScroll = false, scrollRaf = 0;
@@ -3308,7 +3320,19 @@ button.tag:hover { filter: brightness(.95); }
     if (state.route === "home") { if (document.activeElement && document.activeElement.id === "mq") renderHomeLists(); else renderHome(); }
     if (PATHS) writeUrl(false);
   }
-  window.addEventListener("storage", (e) => { if (e.key === null || e.key === KEY) syncFromStorage(); });
+  let syncT = 0;
+  window.addEventListener("storage", (e) => {
+    if (e.key !== null && e.key !== KEY) return;
+    const now = e.key === null ? null : sharedPart(e.newValue || "");
+    if (now !== null && now === seenShared) return;
+    seenShared = now;
+    /* One rebuild after the other tab pauses, not one per event. */
+    clearTimeout(syncT);
+    syncT = setTimeout(syncFromStorage, 150);
+  });
+  /* A pending save must not be lost when the tab closes or goes to the background. */
+  window.addEventListener("pagehide", saveNow);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveNow(); });
   /* A page that Back restores from the back/forward cache missed the storage events while it slept. */
   window.addEventListener("pageshow", (e) => { if (e.persisted) syncFromStorage(); });
   function settle() { measureHdr(); syncStickyPad(); if (state.route === "compare") layoutStage(); if (state.route === "detail") fitDimText(); }
