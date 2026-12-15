@@ -12,7 +12,8 @@
   "tdp_w": {
     "default": 55,
     "min": 45,
-    "max": 120
+    "max": 120,
+    "max_kind": "sustained"
   },
   "process_nm": 4,
   "process_note": "TSMC 4nm FinFET (CCD and I/O die)",

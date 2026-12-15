@@ -106,7 +106,9 @@ def row(id_, vendor, name, codename, cores, threads, mix, arch, base, boost, tdp
         "id": id_, "vendor": vendor, "name": name, "codename": codename,
         "cores": cores, "threads": threads, "core_mix": mix, "cpu_arch": arch,
         "base_ghz": base, "boost_ghz": boost,
-        "tdp_w": {"default": tdp[0], "min": tdp[1], "max": tdp[2]},
+        # Intel rows with the INTEL_TDP note store Maximum Turbo Power (PL2), a short-burst limit, in max.
+        "tdp_w": {"default": tdp[0], "min": tdp[1], "max": tdp[2],
+                  "max_kind": None if tdp[2] is None else "turbo" if INTEL_TDP in (notes or "") else "sustained"},
         "process_nm": pnm, "process_note": pnote, "npu_tops": npu, "memory": mem,
         "launch_date": launch,
         "igpu": {"name": ig_name, "cu": ig_units, "arch": ig_arch, "clock_mhz": ig_mhz, "tflops_fp32": ig_tf},

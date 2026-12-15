@@ -12,7 +12,8 @@
   "tdp_w": {
     "default": 28,
     "min": 20,
-    "max": 115
+    "max": 115,
+    "max_kind": "turbo"
   },
   "process_nm": 4,
   "process_note": "Intel 4 (compute tile, per ARK); TPU lists 7 nm",

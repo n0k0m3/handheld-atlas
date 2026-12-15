@@ -12,7 +12,8 @@
   "tdp_w": {
     "default": 17,
     "min": 8,
-    "max": 37
+    "max": 37,
+    "max_kind": "turbo"
   },
   "process_nm": 3,
   "process_note": "TSMC N3B (compute tile, per ARK)",

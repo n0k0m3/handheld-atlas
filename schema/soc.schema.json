@@ -23,7 +23,8 @@
       "properties": {
         "default": { "type": ["number", "null"] },
         "min": { "type": ["number", "null"] },
-        "max": { "type": ["number", "null"] }
+        "max": { "type": ["number", "null"] },
+        "max_kind": { "enum": ["sustained", "turbo", null], "description": "What max holds. sustained = a limit that the chip can hold (AMD cTDP maximum, Intel cTDP-up). turbo = Intel Maximum Turbo Power (PL2), a short-burst limit. The two do not compare, so the site filters on default and prints a turbo maximum apart from the range." }
       }
     },
     "process_nm": { "type": ["number", "null"] },

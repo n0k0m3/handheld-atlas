@@ -12,7 +12,8 @@
   "tdp_w": {
     "default": 25,
     "min": 15,
-    "max": 80
+    "max": 80,
+    "max_kind": "turbo"
   },
   "process_nm": 1.8,
   "process_note": "Intel 18A (per ARK); TPU lists 3 nm",

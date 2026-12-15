@@ -12,7 +12,8 @@
   "tdp_w": {
     "default": 15,
     "min": 4,
-    "max": 15
+    "max": 15,
+    "max_kind": "sustained"
   },
   "process_nm": 6,
   "process_note": "TSMC 6nm (Valve: 6 nm; foundry per TPU)",

@@ -1082,7 +1082,14 @@ button.tag:hover { filter: brightness(.95); }
   const FORM = { classic: "Classic", clamshell: "Clamshell", "3-in-1": "3-in-1, detachable", slider: "Slider", other: "Other" };
   const STATUS = { shipped: "Shipped", "pre-order": "Pre-order", announced: "Announced" };
   const SSD_LABEL = { "2230": "2230", "2242": "2242", "2280": "2280", "mini-ssd-1517": "Mini SSD", emmc: "eMMC", other: "Other" };
-  const tdpText = (s) => { const t = (s || {}).tdp_w; return t && (t.min != null || t.max != null) ? (t.min != null ? t.min : "?") + "–" + (t.max != null ? t.max : "?") + " W" : null; };
+  /* An Intel maximum is Maximum Turbo Power (PL2), a short-burst limit. An AMD maximum is a limit that the chip can hold.
+     So a turbo maximum stays out of the range: the range then ends at the default (base) power. */
+  const tdpText = (s) => {
+    const t = (s || {}).tdp_w;
+    if (!t || (t.min == null && t.max == null)) return null;
+    const q = (x) => (x != null ? x : "?");
+    return t.max_kind === "turbo" ? q(t.min) + "–" + q(t.default) + " W, turbo " + t.max + " W" : q(t.min) + "–" + q(t.max) + " W";
+  };
   const capText = (c) => (c >= 1024 ? c / 1024 + " TB" : c + " GB");
 
   /* An empty port list means that no source states the ports. It is not a device with no port. */
@@ -1335,7 +1342,7 @@ button.tag:hover { filter: brightness(.95); }
     { k: "st", g: "Performance", label: "PassMark single thread", type: "range", v: (d) => scoreOf(d, "single_thread"), step: 50, fmt: n0, none: "a single-thread score" },
     { k: "g3d", g: "Performance", label: "PassMark G3D Mark", type: "range", v: (d) => scoreOf(d, "g3d_mark"), step: 250, fmt: n0, none: "a G3D Mark" },
     { k: "cores", g: "Performance", label: "CPU cores", type: "range", v: (d) => (socOf(d) || {}).cores, step: 1, fmt: (x) => x + " cores", none: "a core count" },
-    { k: "tdp", g: "Performance", label: "Max TDP", type: "range", v: (d) => ((socOf(d) || {}).tdp_w || {}).max, step: 5, fmt: (x) => x + " W", none: "a TDP" },
+    { k: "tdpdef", g: "Performance", label: "Default TDP", type: "range", v: (d) => ((socOf(d) || {}).tdp_w || {}).default, step: 1, fmt: (x) => x + " W", none: "a TDP" },
     { k: "npu", g: "Performance", label: "NPU", type: "range", v: (d) => (socOf(d) || {}).npu_tops, step: 1, fmt: (x) => x + " TOPS", none: "an NPU figure" },
     { k: "ram", g: "Memory & storage", label: "RAM", type: "range", multi: true, discrete: true, v: (d) => (d.ram || {}).sizes_gb || [], step: 1, fmt: (x) => x + " GB", none: "a RAM size", note: "A device matches when any of its RAM options is in the range." },
     { k: "ramtype", g: "Memory & storage", label: "RAM type", type: "multi", v: (d) => [unk((d.ram || {}).type)], order: "alpha" },
@@ -2507,7 +2514,9 @@ button.tag:hover { filter: brightness(.95); }
       R.push(["Maker", esc([s.vendor, s.codename].filter(Boolean).join(" · "))]);
       R.push(["CPU", nwJoin([s.cores ? s.cores + "C / " + (s.threads || "?") + "T" : null, s.core_mix || null, s.boost_ghz ? "up to " + s.boost_ghz + "\u00a0GHz" : null]) || null]);
       R.push(["GPU", nwJoin([g.name || null, g.cu ? g.cu + "\u00a0CU" : null, g.arch || null]) || null]);
-      if (t.min != null || t.max != null) R.push(["TDP", t.default != null ? esc((t.min != null ? t.min : "?") + "–" + (t.max != null ? t.max : "?") + "\u00a0W, default " + t.default + "\u00a0W") : mtxt((t.min != null ? t.min : "?") + "–" + (t.max != null ? t.max : "?") + " W")]);
+      if (t.min != null || t.max != null) R.push(["TDP", t.max_kind === "turbo"
+        ? esc(tdpText(s).replace(/ W/g, "\u00a0W")) + sub("The range ends at the base power. The turbo figure is a short-burst limit, so it does not compare with the maximum of an AMD chip.")
+        : t.default != null ? esc(tdpText(s).replace(/ W/g, "\u00a0W") + ", default " + t.default + "\u00a0W") : mtxt(tdpText(s))]);
       if (s.npu_tops != null) R.push(["NPU", s.npu_tops === 0 ? "None" : mtxt(s.npu_tops + " TOPS")]);
       if (pm.cpu_mark != null) R.push(["CPU Mark", sv(n0(pm.cpu_mark), so(["passmark.cpu_mark"]), true) + (pm.cpu_samples != null ? sub(n0(pm.cpu_samples) + " samples") : "")]);
       if (pm.single_thread != null) R.push(["Single thread", sv(n0(pm.single_thread), so(["passmark.single_thread", "passmark.cpu_mark"]), true)]);

@@ -12,7 +12,8 @@
   "tdp_w": {
     "default": 28,
     "min": 20,
-    "max": 30
+    "max": 30,
+    "max_kind": "sustained"
   },
   "process_nm": 4,
   "process_note": "TSMC 4nm FinFET",

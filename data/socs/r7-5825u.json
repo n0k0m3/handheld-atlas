@@ -12,7 +12,8 @@
   "tdp_w": {
     "default": 15,
     "min": null,
-    "max": null
+    "max": null,
+    "max_kind": null
   },
   "process_nm": 7,
   "process_note": "TSMC 7nm FinFET",

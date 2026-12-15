@@ -12,7 +12,8 @@
   "tdp_w": {
     "default": 28,
     "min": 12,
-    "max": 28
+    "max": 28,
+    "max_kind": "sustained"
   },
   "process_nm": 10,
   "process_note": "Intel 10 nm SuperFin (per ARK)",
