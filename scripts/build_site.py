@@ -78,6 +78,7 @@ INLINE_SCRIPT = re.compile(r"<script>(.*?)</script>", re.S)
 STYLE = re.compile(r"<style\b[^>]*>(.*?)</style\s*>", re.S | re.I)
 TITLE = re.compile(r"<title\b[^>]*>.*?</title\s*>", re.S | re.I)
 DESC = re.compile(r'<meta name="description" content="([^"]*)">', re.I)
+FONT_LINK = re.compile(r'<link rel="stylesheet" href="(https://fonts\.googleapis\.com/[^"]+)">')
 
 
 WARNINGS = []
@@ -200,6 +201,10 @@ def write_pages(out_dir, site_url, head, body, data_js, devices, soc_names):
     # The template's title and description give way to each page's own; the style becomes a link to the shared file.
     rest = DESC.sub("", TITLE.sub("", head))
     rest = STYLE.sub(f'<link rel="stylesheet" href="/atlas.css?v={ver["atlas.css"]}">', rest)
+    # A plain stylesheet link holds back the first paint until Google answers. A print stylesheet does not.
+    rest, n_fonts = FONT_LINK.subn(r'<link rel="stylesheet" href="\1" media="print" onload="this.media=' + "'all'" + r'">', rest)
+    if n_fonts != 1:
+        raise SystemExit("ERROR --pages needs exactly one Google Fonts <link> in the template")
     page_body = INLINE_SCRIPT.sub(lambda m: f'<script src="/atlas.js?v={ver["atlas.js"]}"></script>', body)
     page_body = page_body.replace(MARKER, f'<script src="/atlas-data.js?v={ver["atlas-data.js"]}"></script>')
     e = lambda s: html.escape(s, quote=True)  # noqa: E731
