@@ -1607,7 +1607,7 @@ button.tag:hover { filter: brightness(.95); }
   const statusTag = (d) => '<span class="tag ' + (d.status === "announced" ? "info" : "") + '">' + esc(STATUS[d.status] || d.status) + "</span>";
 
   /* ---------- queue and reference ---------- */
-  function rebuildList() { buildRows(); buildCards(); applyList(); renderListBar(); }
+  function rebuildList() { clearRows(); clearCards(); applyList(); renderListBar(); }
   function afterQ() {
     syncQueueUI();
     if (state.route === "home") renderHomeLists();
@@ -2053,9 +2053,15 @@ button.tag:hover { filter: brightness(.95); }
 
   /* ---------- browse: list bar, table and cards ---------- */
   const visCols = () => COLS.filter((c) => state.groups.includes(c.g));
-  const tbody = $("#tbody"), grid = $("#cards"), rowEl = Object.create(null), cardEl = Object.create(null);
+  const tbody = $("#tbody"), grid = $("#cards");
+  /* The built rows and cards by device id. applyList() builds an element when the list first shows it. */
+  let rowEl = Object.create(null), cardEl = Object.create(null);
   let visibleList = [];
+  /* While another screen is open, the list only notes that it must update. go() then updates it when Browse opens. */
+  let listStale = false;
+  function listWaits() { const w = $("#scr-browse").hidden; if (w) listStale = true; return w; }
   function renderListBar() {
+    if (listWaits()) return;
     const ref = refDev(), cards = effLayout() === "cards";
     const an = analyse(), filt = an.all;
     let h = '<span class="lbar-n" id="lbar-n" aria-live="polite">' + plural(filt.length, "device") + '</span><span class="lbar-x" id="lbar-x">' + esc(listNote(filt, an)) + "</span>";
@@ -2115,12 +2121,7 @@ button.tag:hover { filter: brightness(.95); }
       '<td class="dcell stk c1"><div class="dwrap"><div><div class="dev-l"><span class="dev-b">' + esc(d.brand) + '</span> <a class="dev-n" id="open-' + id + '" href="' + esc(urlFor("detail", d.id)) + '" data-act="open" data-id="' + id + '">' + esc(d.model) + "</a></div>" + '<div class="dev-v" title="' + esc(d.variant || socName(d.soc_id)) + '">' + (isRef ? '<span class="pin-t" title="Stays on top while it is your device">My device</span> · ' : "") + esc(cols.some((c) => c.k === "soc") ? [d.status && d.status !== "shipped" ? STATUS[d.status] || "" : "", d.release_date ? d.release_date.slice(0, 4) : "", FORM[d.form_factor] || ""].filter(Boolean).join(" · ") : d.variant || socName(d.soc_id)) + "</div></div>" + refBtn(d, isRef, "ref-") + "</div></td>" +
       cols.map((c) => cellHtml(c, d, ref, isRef)).join("") + "</tr>";
   }
-  function buildRows() {
-    const cols = visCols(), ref = refDev();
-    tbody.innerHTML = DEV.map((d) => rowHtml(d, cols, ref)).join("");
-    $$("tr", tbody).forEach((tr) => { rowEl[tr.dataset.id] = tr; });
-    syncStickyPad();
-  }
+  function clearRows() { tbody.innerHTML = ""; rowEl = Object.create(null); }
   function cardHtml(d, ref) {
     const isRef = !!ref && ref.id === d.id, id = esc(d.id), q = inQ(d.id), dis = !q && qFull();
     const o = outline(d, "top"), sh = openParts(d, o, "front"), silH = Math.round(Math.min(96, 84 * Math.min(1, o.w / 360) * sh.h / o.h));
@@ -2137,16 +2138,18 @@ button.tag:hover { filter: brightness(.95); }
       '<div class="card-f"><button type="button" class="addb" id="add-' + id + '" data-act="q" data-id="' + id + '" aria-pressed="' + q + '" aria-label="' + esc(addName(d, q, dis)) + '"' + (dis ? " disabled" : "") + ">" + (q ? I.check + "In compare" : dis ? "List full" : I.plus + "Add") + "</button>" +
       '<button type="button" class="addb refc" id="cref-' + id + '" data-act="ref" data-id="' + id + '" aria-pressed="' + isRef + '" title="' + (isRef ? "Clear my device" : "Set as my device. Every other device shows how it differs. This is separate from the compare list.") + '" aria-label="' + (isRef ? "My device: " + esc(d._name) + ". Press to clear." : "Set " + esc(d._name) + " as my device") + '">' + (isRef ? I.targetOn + "My device" : I.target + "Set as my device") + "</button></div></article>";
   }
-  function buildCards() {
-    const ref = refDev();
-    if (ref) ref._stat = null;
-    grid.innerHTML = DEV.map((d) => cardHtml(d, ref)).join("");
-    $$(".card", grid).forEach((el) => { cardEl[el.dataset.id] = el; });
+  function clearCards() { grid.innerHTML = ""; cardEl = Object.create(null); }
+  function buildMissing(list, cards, map, ref) {
+    const need = list.filter((d) => !map[d.id]);
+    if (!need.length) return;
+    const t = document.createElement("template"), cols = visCols();
+    t.innerHTML = need.map((d) => (cards ? cardHtml(d, ref) : rowHtml(d, cols, ref))).join("");
+    Array.from(t.content.children).forEach((el) => { map[el.dataset.id] = el; });
   }
-  /* Order and show the rows that pass the filters. Rows are built once and moved, not rebuilt. */
-  /* Order and show the rows that pass the filters. Rows are built once and moved, not rebuilt.
+  /* Order and show the rows that pass the filters. A row is built when it first shows, then moved, not rebuilt.
      The reference row stays pinned on top. Counts, the empty state and the row limit follow the filtered set. */
   function applyList() {
+    if (listWaits()) return;
     const ref = refDev(), cards = effLayout() === "cards";
     const an = analyse(), filt = an.all;
     let list = sorted(filt);
@@ -2154,6 +2157,7 @@ button.tag:hover { filter: brightness(.95); }
     if (ref) { list = list.filter((d) => d.id !== ref.id); list.unshift(ref); }
     const cut = filt.length ? Math.min(list.length, state.rowLimit + (refOut ? 1 : 0)) : 0, show = {};
     const cont = cards ? grid : tbody, map = cards ? cardEl : rowEl;
+    buildMissing(list.slice(0, cut), cards, map, ref);
     list.forEach((d, i) => { if (i < cut) show[d.id] = 1; if (map[d.id]) cont.appendChild(map[d.id]); });
     DEV.forEach((d) => { const el = map[d.id]; if (el) el.hidden = !show[d.id]; });
     visibleList = list.slice(0, cut);
@@ -2855,7 +2859,7 @@ button.tag:hover { filter: brightness(.95); }
     else if (route === "detail") renderDetail();
     /* A return to Home ends an unfinished "Change" of My device. */
     else { if (route === "home") { if (!same) homeMineEdit = false; renderHome(); } syncStickyPad(); }
-    if (route === "browse") syncTblFade();
+    if (route === "browse") { if (listStale) { listStale = false; renderListBar(); applyList(); } else syncTblFade(); }
     /* A user's move to another screen adds a history entry, so the browser's Back button works. Start-up, clean-up and Back itself replace. */
     writeUrl(PATHS && userNav && !popNav && !same, from);
     if (!same) window.scrollTo(0, route === "browse" ? browseY : 0);
@@ -3088,7 +3092,7 @@ button.tag:hover { filter: brightness(.95); }
       case "badge": toggleQpop(); break;
       case "sort": sortBy(v); break;
       case "grp": state.groups = state.groups.includes(v) ? state.groups.filter((g) => g !== v) : GROUPS.filter((g) => g === v || state.groups.includes(g));
-        ensureSortVisible(); renderHead(); buildRows(); applyList(); renderListBar(); save(); break;
+        ensureSortVisible(); renderHead(); clearRows(); applyList(); renderListBar(); save(); break;
       case "layout": state.layout = v; syncLayout(); save(); break;
       case "tbl-more": { const w = $("#tblw"); if (!w) break; const lim = railLeft(w), th = $$("#thead th").find((t) => t.getBoundingClientRect().right > lim + 0.5); w.scrollBy({ left: th ? Math.max(48, Math.ceil(th.getBoundingClientRect().right - lim) + 4) : 240, behavior: REDUCED ? "auto" : "smooth" }); break; }
       case "reset-f": state.f = DEF_F(); syncFilters(); applyList(); save(); break;
@@ -3304,8 +3308,6 @@ button.tag:hover { filter: brightness(.95); }
   /* A group that holds saved filters opens on load, so the active values are visible. */
   FGROUPS.forEach((g) => { if (g.items.some(isActive)) { const el = document.getElementById("fs-" + slug(g.name)); if (el) el.open = true; } });
   renderHead();
-  buildRows();
-  buildCards();
   syncLayout();
   syncQueueUI();
   measureHdr();
@@ -3321,7 +3323,7 @@ button.tag:hover { filter: brightness(.95); }
   function syncFromStorage() {
     closeFloating();
     loadState(true);
-    applyTheme(); syncFilters(); renderHead(); buildRows(); buildCards(); syncLayout(); syncQueueUI();
+    applyTheme(); syncFilters(); renderHead(); clearRows(); clearCards(); syncLayout(); syncQueueUI();
     if (state.route === "compare") renderCompare();
     if (state.route === "detail") renderDetail();
     if (state.route === "home") { if (document.activeElement && document.activeElement.id === "mq") renderHomeLists(); else renderHome(); }
