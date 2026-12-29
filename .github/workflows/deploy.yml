@@ -64,14 +64,24 @@ jobs:
         shell: bash
         run: |
           get() { curl -fsS --retry 5 --retry-delay 5 --retry-all-errors "https://$DOMAIN$1"; }
+          check_path() { get "$1" > /dev/null; echo "OK $1"; }
+          check_tags() {
+            # Read the page first: under pipefail, grep -q can stop curl with SIGPIPE.
+            page=$(get /steam-deck-oled)
+            grep -q '<meta property="og:title" content="Valve Steam Deck OLED">' <<< "$page"
+            echo "OK /steam-deck-oled preview tags"
+          }
+          check_image() {
+            type=$(curl -fsS -o /dev/null -w '%{content_type}' "https://$DOMAIN/og.png")
+            [ "$type" = "image/png" ]
+            echo "OK /og.png ($type)"
+          }
+          # Run the checks at the same time. Wait for each one by its id:
+          # a plain "wait" would hide a failed check.
+          pids=()
           for path in / /browse "/compare?d=steam-deck-oled" /steam-deck-oled /no-such-page /atlas.css /atlas.js /atlas-data.js; do
-            get "$path" > /dev/null
-            echo "OK $path"
+            check_path "$path" & pids+=($!)
           done
-          # Read the page first: under pipefail, grep -q can stop curl with SIGPIPE.
-          page=$(get /steam-deck-oled)
-          grep -q '<meta property="og:title" content="Valve Steam Deck OLED">' <<< "$page"
-          echo "OK /steam-deck-oled preview tags"
-          type=$(curl -fsS -o /dev/null -w '%{content_type}' "https://$DOMAIN/og.png")
-          [ "$type" = "image/png" ]
-          echo "OK /og.png ($type)"
+          check_tags & pids+=($!)
+          check_image & pids+=($!)
+          for pid in "${pids[@]}"; do wait "$pid"; done
