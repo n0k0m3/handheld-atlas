@@ -3361,5 +3361,7 @@ button.tag:hover { filter: brightness(.95); }
   }
   window.addEventListener("load", settle);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+  /* The surge pages load the font styles without blocking the page, so the fonts can start after fonts.ready has settled. */
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { syncTblFade(); settle(); });
 })();
 </script></body></html>
